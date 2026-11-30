@@ -1,0 +1,709 @@
+{
+  "schema_version": "1.0.0",
+  "release_id": "R2-interactive-2026-11-30",
+  "generated_utc": "2026-11-30T16:04:30Z",
+  "status": "pass",
+  "provenance_scope": "original_sources_and_published_tables",
+  "summary": {
+    "checks": 68,
+    "passed": 68,
+    "failed": 0,
+    "failed_ids": []
+  },
+  "derived": {
+    "cities": 3,
+    "samples_per_city": 2048,
+    "conditions": 24,
+    "refits_per_condition": 30,
+    "model_fits": 720,
+    "s6_refits": 5040,
+    "attribution_per_metric": 204,
+    "repeat1_only_conditions": 22,
+    "gz_conditions": 2,
+    "ablation_s6": 336,
+    "ablation_s7": 480,
+    "ablation_share": 96
+  },
+  "record_counts": {
+    "attribution": 816,
+    "ablation": 816,
+    "uhi": 6,
+    "interaction_repeat1": 792,
+    "interaction_guangzhou_repeats": 58
+  },
+  "checks": [
+    {
+      "id": "files.data_present",
+      "description": "All seven data JSON files exist, including the interaction sample manifest.",
+      "passed": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "files.tables_present",
+      "description": "All 16 public tables are present.",
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    {
+      "id": "files.qa_present",
+      "description": "qa/source_hashes.json exists.",
+      "passed": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "schema.top_level_keys",
+      "description": "Every payload declares schema_version and the contract top-level keys.",
+      "passed": true,
+      "detail": {
+        "problems": []
+      }
+    },
+    {
+      "id": "schema.record_fields",
+      "description": "Record field names match the contract exactly (no missing, no extra fields).",
+      "passed": true,
+      "detail": {
+        "problems": []
+      }
+    },
+    {
+      "id": "schema.no_nan",
+      "description": "No NaN/Infinity token appears in any payload.",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "registry.feature_counts",
+      "description": "supplementary_model_inputs.csv registers 7 Set A features and 10 Set B features.",
+      "passed": true,
+      "detail": {
+        "counts": {
+          "A_dimensions": 7,
+          "B_metrics": 10
+        }
+      }
+    },
+    {
+      "id": "metadata.release_identity",
+      "description": "release_id and generated_utc are present and well formed.",
+      "passed": true,
+      "detail": {
+        "release_id": "R2-interactive-2026-11-30",
+        "generated_utc": "2026-11-30T12:14:54Z"
+      }
+    },
+    {
+      "id": "metadata.counts_match_sources",
+      "description": "Every metadata count equals the value re-derived from the published tables and JSON.",
+      "passed": true,
+      "detail": {
+        "mismatches": {}
+      }
+    },
+    {
+      "id": "metadata.release_contract",
+      "description": "Derived headline figures match the release contract (3 cities, 2048, 24, 30, 720, 5040, 22, 2).",
+      "passed": true,
+      "detail": {
+        "mismatches": {}
+      }
+    },
+    {
+      "id": "metadata.axis_orders_cover_sources",
+      "description": "city/scenario/target/framework order lists are duplicate-free and cover exactly the observed values.",
+      "passed": true,
+      "detail": {
+        "problems": {},
+        "observed": {
+          "city": [
+            "Beijing",
+            "Guangzhou",
+            "Shanghai"
+          ],
+          "scenario": [
+            "Rural",
+            "UHI"
+          ],
+          "target": [
+            "Cooling",
+            "Heating"
+          ],
+          "framework": [
+            "A_dimensions",
+            "B_metrics"
+          ]
+        }
+      }
+    },
+    {
+      "id": "metadata.feature_order_and_groups",
+      "description": "feature_order and groups reproduce supplementary_model_inputs.csv.",
+      "passed": true,
+      "detail": {
+        "feature_order_ok": true,
+        "groups_ok": true
+      }
+    },
+    {
+      "id": "metadata.evidence_notes",
+      "description": "Evidence notes cover SHAP recomputation, S6/S7 provenance, interface framework, no-zero-fill, UHI rounding and repeat-1 scope.",
+      "passed": true,
+      "detail": {
+        "evidence_count": 11
+      }
+    },
+    {
+      "id": "attribution.row_count",
+      "description": "Attribution record count equals 4 metrics x the 204 condition-feature cells of the summary table.",
+      "passed": true,
+      "detail": {
+        "actual": 816,
+        "expected": 816
+      }
+    },
+    {
+      "id": "attribution.per_metric_counts",
+      "description": "Each of the four metrics carries the same number of records as the summary table has rows.",
+      "passed": true,
+      "detail": {
+        "per_metric": {
+          "NormalizedMeanAbsSHAP": 204,
+          "MeanAbsSHAP": 204,
+          "XGBoost_gain_normalized": 204,
+          "Permutation_delta_RMSE": 204
+        },
+        "summary_rows": 204
+      }
+    },
+    {
+      "id": "attribution.unique_key",
+      "description": "city+scenario+target+framework+metric+feature is unique.",
+      "passed": true,
+      "detail": {
+        "duplicate_count": 0,
+        "examples": []
+      }
+    },
+    {
+      "id": "attribution.n_repeats_30",
+      "description": "Every attribution record reports n_repeats = 30.",
+      "passed": true,
+      "detail": {
+        "violations": 0
+      }
+    },
+    {
+      "id": "attribution.interval_order",
+      "description": "p2_5 <= median <= p97_5 for every attribution record.",
+      "passed": true,
+      "detail": {
+        "violations": 0,
+        "examples": []
+      }
+    },
+    {
+      "id": "attribution.conditions_24",
+      "description": "Attribution covers 24 framework-specific conditions (3 cities x 2 scenarios x 2 targets x 2 frameworks).",
+      "passed": true,
+      "detail": {
+        "actual": 24,
+        "expected": 24
+      }
+    },
+    {
+      "id": "attribution.set_a_7_set_b_10",
+      "description": "Set A carries 7 features and Set B carries 10, as registered in supplementary_model_inputs.csv.",
+      "passed": true,
+      "detail": {
+        "feature_counts": {
+          "A_dimensions": 7,
+          "B_metrics": 10
+        },
+        "expected": {
+          "A_dimensions": 7,
+          "B_metrics": 10
+        }
+      }
+    },
+    {
+      "id": "attribution.feature_registry",
+      "description": "Every feature belongs to its framework and every group equals Group_primary.",
+      "passed": true,
+      "detail": {
+        "feature_known": true,
+        "group_matches": true
+      }
+    },
+    {
+      "id": "attribution.units",
+      "description": "Units are share / kWh/m2 / share / kWh/m2 for the four metrics.",
+      "passed": true,
+      "detail": {
+        "mismatches": []
+      }
+    },
+    {
+      "id": "attribution.source_tables",
+      "description": "Every record cites tables/... only.",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "attribution.shap_summary_recompute",
+      "description": "NormalizedMeanAbsSHAP reproduces the published summary from the 30 refits (all 204 cells, linear quantiles).",
+      "passed": true,
+      "detail": {
+        "cells": 204,
+        "max_abs_diff": 1.1102230246251565e-16,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "attribution.meanabsshap_recompute",
+      "description": "MeanAbsSHAP reproduces groupby(condition, feature) quantiles over the 30 refits.",
+      "passed": true,
+      "detail": {
+        "cells": 204,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "attribution.importance_parity",
+      "description": "XGBoost gain and permutation records match importance_30_refits_summary.csv exactly.",
+      "passed": true,
+      "detail": {
+        "mismatches": []
+      }
+    },
+    {
+      "id": "ablation.row_count",
+      "description": "Ablation record count equals S6 (x2 metrics) + S7 (x2 metrics) + standalone Share rows.",
+      "passed": true,
+      "detail": {
+        "actual": 816,
+        "expected": 816,
+        "s6_rows": 168,
+        "s7_rows": 192,
+        "standalone_rows": 96
+      }
+    },
+    {
+      "id": "ablation.unique_key",
+      "description": "city+scenario+target+framework+scheme+metric is unique.",
+      "passed": true,
+      "detail": {
+        "duplicate_count": 0,
+        "examples": []
+      }
+    },
+    {
+      "id": "ablation.n_repeats_30",
+      "description": "Every ablation record reports n_repeats = 30.",
+      "passed": true,
+      "detail": {
+        "violations": 0
+      }
+    },
+    {
+      "id": "ablation.interval_order",
+      "description": "p2_5 <= median <= p97_5 for every ablation record.",
+      "passed": true,
+      "detail": {
+        "violations": 0,
+        "examples": []
+      }
+    },
+    {
+      "id": "ablation.delta_definition_present",
+      "description": "Every ablation record carries a non-empty delta_definition.",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "ablation.units",
+      "description": "Delta_R2 and Share are shares; Delta_RMSE is kWh/m2.",
+      "passed": true,
+      "detail": {
+        "mismatches": []
+      }
+    },
+    {
+      "id": "ablation.s6_parity",
+      "description": "S6 Delta_R2 / Delta_RMSE match S6_key_results.csv row by row.",
+      "passed": true,
+      "detail": {
+        "records": 336,
+        "expected": 336,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "ablation.s6_recompute_from_5040",
+      "description": "S6 summaries reproduce from the 5040 per-refit rows (30 refits x 168 ablation cells).",
+      "passed": true,
+      "detail": {
+        "cells": 168,
+        "expected_cells": 168,
+        "max_abs_diff": 8.881784197001252e-16,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "ablation.s7_parity",
+      "description": "S7 Delta_R2 / Delta_RMSE / Share match the 192-row published table row by row.",
+      "passed": true,
+      "detail": {
+        "records": 480,
+        "expected": 480,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "ablation.s7_scheme_type",
+      "description": "scheme_type is family for family_only/remove_family rows and interface otherwise.",
+      "passed": true,
+      "detail": {
+        "mismatches": []
+      }
+    },
+    {
+      "id": "ablation.s7_scheme_label",
+      "description": "Every S7 record carries a readable label distinct from the raw scheme id.",
+      "passed": true,
+      "detail": {
+        "mismatches": []
+      }
+    },
+    {
+      "id": "ablation.share_scope",
+      "description": "Share exists for exactly the 96 standalone rows and for no removal scheme.",
+      "passed": true,
+      "detail": {
+        "share_records": 96,
+        "standalone_rows": 96,
+        "missing": [],
+        "extra": [],
+        "non_standalone": []
+      }
+    },
+    {
+      "id": "ablation.no_zero_fill",
+      "description": "No fabricated rows: no Set B BAR/PAR/SA single-descriptor removals and no Set A interface rows.",
+      "passed": true,
+      "detail": {
+        "violations": [],
+        "set_b_single_descriptor_features": [
+          "BA",
+          "BD",
+          "BSR",
+          "FAR",
+          "SRFwin",
+          "SVR",
+          "WWR"
+        ],
+        "s6_conditions": 24
+      }
+    },
+    {
+      "id": "ablation.s7_share_definition",
+      "description": "Share records come from the S7 Share_* fields and behave as standalone R2 / baseline R2 (|Share_median / R2_median - 1| <= 0.05), never as Delta_R2.",
+      "passed": true,
+      "detail": {
+        "rows": 96,
+        "max_ratio_deviation": 0.04084036718784945,
+        "tolerance": 0.05,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "ablation.conditions_24",
+      "description": "S6 covers the same 24 framework-specific conditions.",
+      "passed": true,
+      "detail": {
+        "actual": 24,
+        "expected": 24
+      }
+    },
+    {
+      "id": "uhi.row_count",
+      "description": "UHI record count equals cities x loads in the source table.",
+      "passed": true,
+      "detail": {
+        "actual": 6,
+        "expected": 6
+      }
+    },
+    {
+      "id": "uhi.unique_key",
+      "description": "city+load is unique.",
+      "passed": true,
+      "detail": {
+        "duplicates": []
+      }
+    },
+    {
+      "id": "uhi.parity_and_delta_percent",
+      "description": "UHI means match the source and delta_percent = 100*(UHI_mean - Rural_mean)/Rural_mean.",
+      "passed": true,
+      "detail": {
+        "max_abs_percent_diff": 3.3406535737690035e-07,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "uhi.n_2048",
+      "description": "Every UHI record reports n = 2048 samples.",
+      "passed": true,
+      "detail": {
+        "violations": 0
+      }
+    },
+    {
+      "id": "interaction.row_count",
+      "description": "Interaction snapshot record count equals the 792-row repeat-1 table.",
+      "passed": true,
+      "detail": {
+        "actual": 792,
+        "expected": 792
+      }
+    },
+    {
+      "id": "interaction.unique_key",
+      "description": "city+scenario+target+framework+feature_1+feature_2 is unique.",
+      "passed": true,
+      "detail": {
+        "duplicates": []
+      }
+    },
+    {
+      "id": "interaction.pairs_per_condition",
+      "description": "Each condition carries C(n,2) unordered pairs: 21 for Set A (7 features), 45 for Set B (10).",
+      "passed": true,
+      "detail": {
+        "pairs_per_condition": {
+          "A_dimensions": 21,
+          "B_metrics": 45
+        },
+        "problems": []
+      }
+    },
+    {
+      "id": "interaction.mode_and_n_repeats",
+      "description": "analysis_mode is repeat1_snapshot and every record has n_repeats = 1.",
+      "passed": true,
+      "detail": {
+        "analysis_mode": "repeat1_snapshot"
+      }
+    },
+    {
+      "id": "interaction.parity",
+      "description": "Every interaction value equals MeanAbsFullPairInteraction in the source table.",
+      "passed": true,
+      "detail": {
+        "mismatches": []
+      }
+    },
+    {
+      "id": "interaction.repeat1_only_conditions",
+      "description": "22 of the 24 framework conditions exist only as a repeat-1 snapshot.",
+      "passed": true,
+      "detail": {
+        "actual": 22,
+        "expected": 22,
+        "conditions": 24,
+        "guangzhou_conditions": 2
+      }
+    },
+    {
+      "id": "interaction_samples.manifest",
+      "description": "The sample manifest covers the same 24 conditions as the aggregate matrix, with 410 test samples and all pairs per condition.",
+      "passed": true,
+      "detail": {
+        "records": 24,
+        "conditions": 24,
+        "problems": []
+      }
+    },
+    {
+      "id": "interaction_samples.payload_integrity",
+      "description": "All 24 payloads match manifest hashes and contain aligned finite 410-sample arrays.",
+      "passed": true,
+      "detail": {
+        "total_values": 324720,
+        "hash_problems": [],
+        "integrity_problems": []
+      }
+    },
+    {
+      "id": "interaction_samples.aggregate_parity",
+      "description": "Every per-sample pair mean_abs and mean_signed recomputes, and every mean_abs matches the aggregate pair table within 1e-4.",
+      "passed": true,
+      "detail": {
+        "max_mean_abs_or_signed_diff": 0.0,
+        "max_abs_diff_pair_summary": 1.1041396997743536e-07,
+        "parity_problems": []
+      }
+    },
+    {
+      "id": "gz.row_count",
+      "description": "Guangzhou repeat file count equals the 58-row combined Set A/Set B table.",
+      "passed": true,
+      "detail": {
+        "actual": 58,
+        "source_rows": 58
+      }
+    },
+    {
+      "id": "gz.unique_key",
+      "description": "framework+repeat is unique.",
+      "passed": true,
+      "detail": {
+        "duplicates": []
+      }
+    },
+    {
+      "id": "gz.header",
+      "description": "analysis_mode is repeat_consistency for Guangzhou / UHI / Cooling.",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "gz.repeats_2_to_30",
+      "description": "Both frameworks cover repeats 2-30 (repeat 1 is the reference).",
+      "passed": true,
+      "detail": {
+        "repeats": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ]
+      }
+    },
+    {
+      "id": "gz.condition_count",
+      "description": "Two Guangzhou UHI Cooling conditions (Set A and Set B) have cross-repeat evidence.",
+      "passed": true,
+      "detail": {
+        "frameworks": [
+          "A_dimensions",
+          "B_metrics"
+        ]
+      }
+    },
+    {
+      "id": "gz.parity",
+      "description": "Every Guangzhou repeat record matches the 58-row source table.",
+      "passed": true,
+      "detail": {
+        "mismatches": []
+      }
+    },
+    {
+      "id": "gz.b10_cross_check",
+      "description": "The Set B block reproduces the independent B10 table (tol 1e-6, printed rounding only).",
+      "passed": true,
+      "detail": {
+        "rows": 29,
+        "max_abs_diff": 6.386550668868729e-08,
+        "tolerance": 1e-06,
+        "problems": []
+      }
+    },
+    {
+      "id": "records.representatives",
+      "description": "At least 12 fixed representative records match the published tables field by field.",
+      "passed": true,
+      "detail": {
+        "checked": 24,
+        "minimum": 12,
+        "failures": []
+      }
+    },
+    {
+      "id": "paths.no_absolute_or_internal",
+      "description": "Public JSON and tables contain no absolute path and no internal project directory name.",
+      "passed": true,
+      "detail": {
+        "violation_count": 0,
+        "examples": []
+      }
+    },
+    {
+      "id": "paths.source_table_refs",
+      "description": "Every record cites an existing tables/... path (never a source path or an absolute path).",
+      "passed": true,
+      "detail": {
+        "violations": 0,
+        "examples": []
+      }
+    },
+    {
+      "id": "paths.json_values_relative",
+      "description": "No JSON string value is an absolute path.",
+      "passed": true,
+      "detail": {
+        "violations": []
+      }
+    },
+    {
+      "id": "tables.hashes_and_provenance",
+      "description": "All 16 published tables match qa/source_hashes.json; original sources are also compared unless public-only mode is selected.",
+      "passed": true,
+      "detail": {
+        "tables": 16,
+        "problems": []
+      }
+    },
+    {
+      "id": "tables.row_counts",
+      "description": "Published tables carry 720 model fits, 5040 S6 refits and one SHAP cell per attribution/4 records.",
+      "passed": true,
+      "detail": {
+        "problems": {}
+      }
+    },
+    {
+      "id": "tables.s6_hyperparameters_parse",
+      "description": "pandas reads S6_all_5040_refits.csv and every Selected_hyperparameters cell is valid JSON.",
+      "passed": true,
+      "detail": {
+        "rows": 5040,
+        "unparsable": 0
+      }
+    }
+  ]
+}

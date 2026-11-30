@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0.0",
+  "release_id": "R2-interactive-2026-11-30",
+  "generated_utc": "2026-11-30T12:14:54Z",
+  "generator": {
+    "script": "scripts/build_viewer_data.py",
+    "python": "3.11.4",
+    "pandas": "1.5.3"
+  },
+  "counts": {
+    "cities": 3,
+    "samples_per_city": 2048,
+    "framework_conditions": 24,
+    "refits_per_condition": 30,
+    "model_fits": 720,
+    "s6_ablation_refits": 5040,
+    "s6_ablation_rows": 168,
+    "repeat1_only_conditions": 22,
+    "guangzhou_cross_repeat_conditions": 2,
+    "attribution_records_per_metric": 204,
+    "attribution_records": 816,
+    "ablation_records": 816,
+    "ablation_s6_records": 336,
+    "ablation_s7_records": 480,
+    "ablation_s7_share_records": 96,
+    "interaction_repeat1_records": 792,
+    "interaction_repeat1_conditions": 24,
+    "guangzhou_repeat_records": 58,
+    "uhi_records": 6,
+    "tables": 16
+  },
+  "city_order": [
+    "Beijing",
+    "Shanghai",
+    "Guangzhou"
+  ],
+  "scenario_order": [
+    "UHI",
+    "Rural"
+  ],
+  "target_order": [
+    "Cooling",
+    "Heating"
+  ],
+  "framework_order": [
+    "A_dimensions",
+    "B_metrics"
+  ],
+  "load_order": [
+    "Cooling",
+    "Heating"
+  ],
+  "feature_order": {
+    "A_dimensions": [
+      "X_site",
+      "Y_site",
+      "X",
+      "Y",
+      "AH",
+      "WWR",
+      "SRFwin"
+    ],
+    "B_metrics": [
+      "SA",
+      "PAR",
+      "FAR",
+      "BD",
+      "BSR",
+      "SVR",
+      "BAR",
+      "BA",
+      "WWR",
+      "SRFwin"
+    ]
+  },
+  "groups": {
+    "A_dimensions": {
+      "Plot-scale": [
+        "X_site",
+        "Y_site"
+      ],
+      "Building-form": [
+        "X",
+        "Y",
+        "AH"
+      ],
+      "Facade-level": [
+        "WWR",
+        "SRFwin"
+      ]
+    },
+    "B_metrics": {
+      "Plot-scale": [
+        "SA",
+        "PAR",
+        "FAR",
+        "BD",
+        "BSR"
+      ],
+      "Building-form": [
+        "SVR",
+        "BAR",
+        "BA"
+      ],
+      "Facade-level": [
+        "WWR",
+        "SRFwin"
+      ]
+    }
+  },
+  "feature_group": {
+    "A_dimensions": {
+      "X_site": "Plot-scale",
+      "Y_site": "Plot-scale",
+      "X": "Building-form",
+      "Y": "Building-form",
+      "AH": "Building-form",
+      "WWR": "Facade-level",
+      "SRFwin": "Facade-level"
+    },
+    "B_metrics": {
+      "SA": "Plot-scale",
+      "PAR": "Plot-scale",
+      "FAR": "Plot-scale",
+      "BD": "Plot-scale",
+      "BSR": "Plot-scale",
+      "SVR": "Building-form",
+      "BAR": "Building-form",
+      "BA": "Building-form",
+      "WWR": "Facade-level",
+      "SRFwin": "Facade-level"
+    }
+  },
+  "units": {
+    "NormalizedMeanAbsSHAP": "share",
+    "MeanAbsSHAP": "kWh/m²",
+    "XGBoost_gain_normalized": "share",
+    "Permutation_delta_RMSE": "kWh/m²",
+    "Delta_R2": "share",
+    "Delta_RMSE": "kWh/m²",
+    "Share": "share",
+    "uhi": "kWh/m²"
+  },
+  "derived_fields": {
+    "attribution.MeanAbsSHAP": "groupby(condition, feature) over the 30 refits; median and 2.5/97.5 percentiles, linear interpolation",
+    "ablation.framework_for_interface_rows": "B_metrics",
+    "ablation.scheme_type": "single_feature for S6; family or interface for S7",
+    "ablation.share_scope": "standalone family_only:* , only_interface and only_pure_plot schemes only",
+    "uhi.delta_percent": "100*(uhi_mean - rural_mean)/rural_mean from the published three-decimal means",
+    "interaction_repeat1.n_repeats": "fixed at 1 (repeat-1 snapshot)"
+  },
+  "evidence": [
+    "NormalizedMeanAbsSHAP is the published 30-refit summary; it was also recomputed from shap_importance_all_refits.csv (median, 2.5/97.5 percentiles, linear interpolation) for all 204 condition-feature cells and agrees to machine precision.",
+    "MeanAbsSHAP is recomputed here from shap_importance_all_refits.csv because the published summary covers the normalised quantity only; the same 30 refits are used.",
+    "XGBoost_gain_normalized and Permutation_delta_RMSE are the two Method rows of importance_30_refits_summary.csv, published as-is.",
+    "S6 Delta_R2 and Delta_RMSE are taken from S6_key_results.csv and reproduce exactly from the 5040 per-refit rows in S6_all_5040_refits.csv (median and 2.5/97.5 percentiles, linear interpolation).",
+    "S7 Delta_R2, Delta_RMSE and Share are the three published column groups of Supplementary_Material_S7_family_interface_ablation.csv; Share = ablated Test_R2 / paired baseline Test_R2 and is published only for standalone family_only / only_* schemes.",
+    "S7 interface and pure-plot tables carry no Framework column because every interface model is the 10-feature Set B representation; those 48 records are therefore labelled framework=B_metrics (derived, not a source column).",
+    "No zero filling: Set A has no interface ablation rows and Set B has no single-descriptor removal rows for BAR, PAR or SA, so no such records are emitted.",
+    "UHI delta_percent is derived as 100*(UHI_mean - Rural_mean)/Rural_mean from the three-decimal means published in data_Fig_UHI_energy_shifts.csv, so it inherits that rounding; wilcoxon_p is the published value (0.0 means below double precision, not an exact zero).",
+    "interaction_repeat1.json is a repeat-1 snapshot (n_repeats = 1) of the tree path-dependent full-pair SHAP interaction; 22 of the 24 framework conditions have no cross-repeat evidence, and the two Guangzhou UHI Cooling conditions are covered by interaction_guangzhou_repeats.json.",
+    "The Guangzhou repeat file is the 58-row combined Set A/Set B table; the separate 29-row B10 file matches its Set B block and is used only as a cross-check.",
+    "All tables are byte-for-byte copies of the read-only sources; SHA-256 digests are recorded in metadata and in qa/source_hashes.json."
+  ],
+  "sources": [
+    {
+      "key": "shap_summary",
+      "path": "analysis_workspace_updated_radiation/results/baseline/tables/shap_importance_30_refits_summary.csv",
+      "published_table": "tables/shap_importance_30_refits_summary.csv",
+      "rows": 204,
+      "sha256": "900237da1a8dc084c03ebad58222aaab94560e5d2051b6f43240abd25cc10e11"
+    },
+    {
+      "key": "shap_all",
+      "path": "analysis_workspace_updated_radiation/results/baseline/tables/shap_importance_all_refits.csv",
+      "published_table": "tables/shap_importance_all_refits.csv",
+      "rows": 6120,
+      "sha256": "39aac317a7d139c5b56d0860cec8acf8047c0be211d2e7266ea06e5378054846"
+    },
+    {
+      "key": "importance_summary",
+      "path": "analysis_workspace_updated_radiation/results/baseline/tables/importance_30_refits_summary.csv",
+      "published_table": "tables/importance_30_refits_summary.csv",
+      "rows": 408,
+      "sha256": "6e8efd513a666abbdc5c5bba222a96973dd64171c3275f3968afc6e6ff298eab"
+    },
+    {
+      "key": "interaction_pairs",
+      "path": "analysis_workspace_updated_radiation/results/baseline/tables/interaction_pairs_repeat1_tree_path_dependent.csv",
+      "published_table": "tables/interaction_pairs_repeat1_tree_path_dependent.csv",
+      "rows": 792,
+      "sha256": "e2727281ebb53d931bba8cc33831b0ec4a33912e5fda776ea8e9aba1592ce1a1"
+    },
+    {
+      "key": "model_inputs",
+      "path": "analysis_workspace_updated_radiation/results/baseline/tables/supplementary_model_inputs.csv",
+      "published_table": "tables/supplementary_model_inputs.csv",
+      "rows": 17,
+      "sha256": "ea81dfa94fff88baf07df65fc8b97d1785cc661e2d29b6bc29f6ff0e4a976ac2"
+    },
+    {
+      "key": "model_performance",
+      "path": "analysis_workspace_updated_radiation/results/baseline/tables/model_performance_all_refits.csv",
+      "published_table": "tables/model_performance_all_refits.csv",
+      "rows": 720,
+      "sha256": "f6c54cbb22f5863f5b0db3305adca18b7751d2bf81bf20527caf2ad6af995738"
+    },
+    {
+      "key": "uhi",
+      "path": "analysis_workspace_updated_radiation/results/figures/main_text/data_Fig_UHI_energy_shifts.csv",
+      "published_table": "tables/data_Fig_UHI_energy_shifts.csv",
+      "rows": 6,
+      "sha256": "667a48754be0b2023e0d28f37aefed355a806c3761fc1f3948ffeb4398577de2"
+    },
+    {
+      "key": "guangzhou_repeats",
+      "path": "analysis_workspace_updated_radiation/results/figures/main_text/interaction_repeat_consistency_Guangzhou_UHI_Cooling.csv",
+      "published_table": "tables/interaction_repeat_consistency_Guangzhou_UHI_Cooling.csv",
+      "rows": 58,
+      "sha256": "74300a1f003f8de40f2f180b1937bc5d6daf0995606f467d5342a38b31e9ad3c"
+    },
+    {
+      "key": "guangzhou_repeats_b10",
+      "path": "analysis_workspace_updated_radiation/results/figures/main_text/interaction_repeat_consistency_B10_Guangzhou_UHI_Cooling.csv",
+      "published_table": "tables/interaction_repeat_consistency_B10_Guangzhou_UHI_Cooling.csv",
+      "rows": 29,
+      "sha256": "fc099a3d1565b13f03e1356baca998b109c2fc62ea8d754b9f1e2a4cd11782dc"
+    },
+    {
+      "key": "s6_condition_summary",
+      "path": "Words_R2/figures/supplementary/S6/S6_condition_summary.csv",
+      "published_table": "tables/S6_condition_summary.csv",
+      "rows": 2016,
+      "sha256": "eb4c4e899a51a081e7b2f9cbe3fc1569ed4fd1a79a83611a790541f56154e8cd"
+    },
+    {
+      "key": "s6_key_results",
+      "path": "Words_R2/figures/supplementary/S6/S6_key_results.csv",
+      "published_table": "tables/S6_key_results.csv",
+      "rows": 168,
+      "sha256": "620709ad29dce12f095461490b255713a58b1561fc3e05c6e979221824775e1d"
+    },
+    {
+      "key": "s6_all_refits",
+      "path": "Words_R2/figures/supplementary/S6/S6_all_5040_refits.csv",
+      "published_table": "tables/S6_all_5040_refits.csv",
+      "rows": 5040,
+      "sha256": "35c2715e81ce768aa10eccf7cfb7b19a3f6b93fef1d9da52979d6d0f448d5a38"
+    },
+    {
+      "key": "s6_wwr_focus",
+      "path": "Words_R2/figures/supplementary/S6/S6_WWR_focus.csv",
+      "published_table": "tables/S6_WWR_focus.csv",
+      "rows": 24,
+      "sha256": "083e08d23e8310069991b20108b873269ccbcb890b1ce8c1936b1b57b9a6152e"
+    },
+    {
+      "key": "s7_figure_data",
+      "path": "Words_R2/figures/supplementary/S7/S7_figure_data.csv",
+      "published_table": "tables/S7_figure_data.csv",
+      "rows": 120,
+      "sha256": "ac9b36069cf829fbcf6f59aabe47ff5cbb3a8ce1ce4810f230b1fd9715a3b016"
+    },
+    {
+      "key": "s7_range_summary",
+      "path": "Words_R2/figures/supplementary/S7/S7_range_summary.csv",
+      "published_table": "tables/S7_range_summary.csv",
+      "rows": 26,
+      "sha256": "817811a28701aeb99d8af8a1aaba3219a127be475f5f7cc8b117b0fbab07eb4c"
+    },
+    {
+      "key": "s7_ablation",
+      "path": "Words_R2/figures/supplementary/S7/Supplementary_Material_S7_family_interface_ablation.csv",
+      "published_table": "tables/Supplementary_Material_S7_family_interface_ablation.csv",
+      "rows": 192,
+      "sha256": "350188ec198160182f38ee030f6d4f887f19d581f4606d38fda87a444aceea9d"
+    }
+  ],
+  "model_input_rows": 17
+}

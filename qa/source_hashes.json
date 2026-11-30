@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "release_id": "R2-interactive-2026-11-30",
+  "generated_utc": "2026-11-30T12:14:54Z",
+  "algorithm": "sha256",
+  "note": "SHA-256 of every published table and of its read-only source. Copied tables are byte-identical; the source digests let a reviewer re-verify provenance.",
+  "tables": [
+    {
+      "table": "tables/shap_importance_30_refits_summary.csv",
+      "source": "analysis_workspace_updated_radiation/results/baseline/tables/shap_importance_30_refits_summary.csv",
+      "sha256": "900237da1a8dc084c03ebad58222aaab94560e5d2051b6f43240abd25cc10e11",
+      "bytes": 29621
+    },
+    {
+      "table": "tables/shap_importance_all_refits.csv",
+      "source": "analysis_workspace_updated_radiation/results/baseline/tables/shap_importance_all_refits.csv",
+      "sha256": "39aac317a7d139c5b56d0860cec8acf8047c0be211d2e7266ea06e5378054846",
+      "bytes": 623937
+    },
+    {
+      "table": "tables/importance_30_refits_summary.csv",
+      "source": "analysis_workspace_updated_radiation/results/baseline/tables/importance_30_refits_summary.csv",
+      "sha256": "6e8efd513a666abbdc5c5bba222a96973dd64171c3275f3968afc6e6ff298eab",
+      "bytes": 68353
+    },
+    {
+      "table": "tables/interaction_pairs_repeat1_tree_path_dependent.csv",
+      "source": "analysis_workspace_updated_radiation/results/baseline/tables/interaction_pairs_repeat1_tree_path_dependent.csv",
+      "sha256": "e2727281ebb53d931bba8cc33831b0ec4a33912e5fda776ea8e9aba1592ce1a1",
+      "bytes": 85734
+    },
+    {
+      "table": "tables/supplementary_model_inputs.csv",
+      "source": "analysis_workspace_updated_radiation/results/baseline/tables/supplementary_model_inputs.csv",
+      "sha256": "ea81dfa94fff88baf07df65fc8b97d1785cc661e2d29b6bc29f6ff0e4a976ac2",
+      "bytes": 579
+    },
+    {
+      "table": "tables/model_performance_all_refits.csv",
+      "source": "analysis_workspace_updated_radiation/results/baseline/tables/model_performance_all_refits.csv",
+      "sha256": "f6c54cbb22f5863f5b0db3305adca18b7751d2bf81bf20527caf2ad6af995738",
+      "bytes": 217440
+    },
+    {
+      "table": "tables/data_Fig_UHI_energy_shifts.csv",
+      "source": "analysis_workspace_updated_radiation/results/figures/main_text/data_Fig_UHI_energy_shifts.csv",
+      "sha256": "667a48754be0b2023e0d28f37aefed355a806c3761fc1f3948ffeb4398577de2",
+      "bytes": 420
+    },
+    {
+      "table": "tables/interaction_repeat_consistency_Guangzhou_UHI_Cooling.csv",
+      "source": "analysis_workspace_updated_radiation/results/figures/main_text/interaction_repeat_consistency_Guangzhou_UHI_Cooling.csv",
+      "sha256": "74300a1f003f8de40f2f180b1937bc5d6daf0995606f467d5342a38b31e9ad3c",
+      "bytes": 6706
+    },
+    {
+      "table": "tables/interaction_repeat_consistency_B10_Guangzhou_UHI_Cooling.csv",
+      "source": "analysis_workspace_updated_radiation/results/figures/main_text/interaction_repeat_consistency_B10_Guangzhou_UHI_Cooling.csv",
+      "sha256": "fc099a3d1565b13f03e1356baca998b109c2fc62ea8d754b9f1e2a4cd11782dc",
+      "bytes": 3132
+    },
+    {
+      "table": "tables/S6_condition_summary.csv",
+      "source": "Words_R2/figures/supplementary/S6/S6_condition_summary.csv",
+      "sha256": "eb4c4e899a51a081e7b2f9cbe3fc1569ed4fd1a79a83611a790541f56154e8cd",
+      "bytes": 255758
+    },
+    {
+      "table": "tables/S6_key_results.csv",
+      "source": "Words_R2/figures/supplementary/S6/S6_key_results.csv",
+      "sha256": "620709ad29dce12f095461490b255713a58b1561fc3e05c6e979221824775e1d",
+      "bytes": 43416
+    },
+    {
+      "table": "tables/S6_all_5040_refits.csv",
+      "source": "Words_R2/figures/supplementary/S6/S6_all_5040_refits.csv",
+      "sha256": "35c2715e81ce768aa10eccf7cfb7b19a3f6b93fef1d9da52979d6d0f448d5a38",
+      "bytes": 2450075
+    },
+    {
+      "table": "tables/S6_WWR_focus.csv",
+      "source": "Words_R2/figures/supplementary/S6/S6_WWR_focus.csv",
+      "sha256": "083e08d23e8310069991b20108b873269ccbcb890b1ce8c1936b1b57b9a6152e",
+      "bytes": 6287
+    },
+    {
+      "table": "tables/S7_figure_data.csv",
+      "source": "Words_R2/figures/supplementary/S7/S7_figure_data.csv",
+      "sha256": "ac9b36069cf829fbcf6f59aabe47ff5cbb3a8ce1ce4810f230b1fd9715a3b016",
+      "bytes": 29088
+    },
+    {
+      "table": "tables/S7_range_summary.csv",
+      "source": "Words_R2/figures/supplementary/S7/S7_range_summary.csv",
+      "sha256": "817811a28701aeb99d8af8a1aaba3219a127be475f5f7cc8b117b0fbab07eb4c",
+      "bytes": 3258
+    },
+    {
+      "table": "tables/Supplementary_Material_S7_family_interface_ablation.csv",
+      "source": "Words_R2/figures/supplementary/S7/Supplementary_Material_S7_family_interface_ablation.csv",
+      "sha256": "350188ec198160182f38ee030f6d4f887f19d581f4606d38fda87a444aceea9d",
+      "bytes": 72768
+    }
+  ]
+}

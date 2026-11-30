@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0.0",
+  "root": ".",
+  "status": "PASS",
+  "checks_passed": 31,
+  "checks_total": 31,
+  "checks": [
+    {
+      "name": "required.index.html",
+      "passed": true,
+      "detail": "index.html"
+    },
+    {
+      "name": "required.guide.html",
+      "passed": true,
+      "detail": "guide.html"
+    },
+    {
+      "name": "required..nojekyll",
+      "passed": true,
+      "detail": ".nojekyll"
+    },
+    {
+      "name": "required.assets/app.js",
+      "passed": true,
+      "detail": "assets/app.js"
+    },
+    {
+      "name": "required.assets/filters.js",
+      "passed": true,
+      "detail": "assets/filters.js"
+    },
+    {
+      "name": "required.assets/charts.js",
+      "passed": true,
+      "detail": "assets/charts.js"
+    },
+    {
+      "name": "required.assets/style.css",
+      "passed": true,
+      "detail": "assets/style.css"
+    },
+    {
+      "name": "required.assets/plotly.min.js",
+      "passed": true,
+      "detail": "assets/plotly.min.js"
+    },
+    {
+      "name": "required.assets/PLOTLY_LICENSE.txt",
+      "passed": true,
+      "detail": "assets/PLOTLY_LICENSE.txt"
+    },
+    {
+      "name": "required.data/metadata.json",
+      "passed": true,
+      "detail": "data/metadata.json"
+    },
+    {
+      "name": "required.data/attribution.json",
+      "passed": true,
+      "detail": "data/attribution.json"
+    },
+    {
+      "name": "required.data/ablation.json",
+      "passed": true,
+      "detail": "data/ablation.json"
+    },
+    {
+      "name": "required.data/uhi.json",
+      "passed": true,
+      "detail": "data/uhi.json"
+    },
+    {
+      "name": "required.data/interaction_repeat1.json",
+      "passed": true,
+      "detail": "data/interaction_repeat1.json"
+    },
+    {
+      "name": "required.data/interaction_guangzhou_repeats.json",
+      "passed": true,
+      "detail": "data/interaction_guangzhou_repeats.json"
+    },
+    {
+      "name": "required.data/interaction_samples_manifest.json",
+      "passed": true,
+      "detail": "data/interaction_samples_manifest.json"
+    },
+    {
+      "name": "required.supplementary/manifest.json",
+      "passed": true,
+      "detail": "supplementary/manifest.json"
+    },
+    {
+      "name": "links.no_missing_static_targets",
+      "passed": true,
+      "detail": "All HTML resources and downloads exist"
+    },
+    {
+      "name": "links.no_root_relative_urls",
+      "passed": true,
+      "detail": "Project subpaths are supported"
+    },
+    {
+      "name": "guide.53_lazy_figures",
+      "passed": true,
+      "detail": "{'images': 53, 'lazy': 53}"
+    },
+    {
+      "name": "runtime.no_internal_absolute_paths",
+      "passed": true,
+      "detail": "No drive paths, file URLs or local API endpoints"
+    },
+    {
+      "name": "runtime.no_external_script_or_fetch",
+      "passed": true,
+      "detail": "No external runtime dependency"
+    },
+    {
+      "name": "supplementary.71_payloads",
+      "passed": true,
+      "detail": "71 records"
+    },
+    {
+      "name": "supplementary.payload_hashes",
+      "passed": true,
+      "detail": "All payload sizes and SHA-256 hashes match"
+    },
+    {
+      "name": "supplementary.53_figures",
+      "passed": true,
+      "detail": "53 figures"
+    },
+    {
+      "name": "supplementary.18_resources",
+      "passed": true,
+      "detail": "18 resources"
+    },
+    {
+      "name": "interaction_samples.24_conditions",
+      "passed": true,
+      "detail": "24 conditions"
+    },
+    {
+      "name": "interaction_samples.full_coverage",
+      "passed": true,
+      "detail": "24 conditions × 410 samples with all pairs"
+    },
+    {
+      "name": "interaction_samples.payload_hashes",
+      "passed": true,
+      "detail": "All 24 sample payloads match bytes and SHA-256"
+    },
+    {
+      "name": "guide.pending_table_retained",
+      "passed": true,
+      "detail": "Table S1.1 is not presented as a completed resource"
+    },
+    {
+      "name": "guide.download_count",
+      "passed": true,
+      "detail": "At least 17 download links"
+    }
+  ]
+}

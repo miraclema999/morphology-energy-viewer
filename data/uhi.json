@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "release_id": "R2-interactive-2026-11-30",
+  "generated_utc": "2026-11-30T12:14:54Z",
+  "unit": "kWh/m²",
+  "records": [
+    {
+      "city": "Beijing",
+      "load": "Cooling",
+      "n": 2048,
+      "rural_mean": 39.306,
+      "uhi_mean": 41.37,
+      "delta_mean": 2.064,
+      "delta_median": 2.019,
+      "delta_percent": 5.251107,
+      "wilcoxon_p": 0.0,
+      "signif": "***",
+      "unit": "kWh/m²",
+      "source_table": "tables/data_Fig_UHI_energy_shifts.csv"
+    },
+    {
+      "city": "Beijing",
+      "load": "Heating",
+      "n": 2048,
+      "rural_mean": 13.848,
+      "uhi_mean": 11.485,
+      "delta_mean": -2.363,
+      "delta_median": -2.314,
+      "delta_percent": -17.063836,
+      "wilcoxon_p": 0.0,
+      "signif": "***",
+      "unit": "kWh/m²",
+      "source_table": "tables/data_Fig_UHI_energy_shifts.csv"
+    },
+    {
+      "city": "Shanghai",
+      "load": "Cooling",
+      "n": 2048,
+      "rural_mean": 61.018,
+      "uhi_mean": 61.762,
+      "delta_mean": 0.744,
+      "delta_median": 0.713,
+      "delta_percent": 1.219312,
+      "wilcoxon_p": 0.0,
+      "signif": "***",
+      "unit": "kWh/m²",
+      "source_table": "tables/data_Fig_UHI_energy_shifts.csv"
+    },
+    {
+      "city": "Shanghai",
+      "load": "Heating",
+      "n": 2048,
+      "rural_mean": 5.956,
+      "uhi_mean": 5.595,
+      "delta_mean": -0.361,
+      "delta_median": -0.342,
+      "delta_percent": -6.061115,
+      "wilcoxon_p": 0.0,
+      "signif": "***",
+      "unit": "kWh/m²",
+      "source_table": "tables/data_Fig_UHI_energy_shifts.csv"
+    },
+    {
+      "city": "Guangzhou",
+      "load": "Cooling",
+      "n": 2048,
+      "rural_mean": 110.107,
+      "uhi_mean": 114.055,
+      "delta_mean": 3.948,
+      "delta_median": 3.962,
+      "delta_percent": 3.585603,
+      "wilcoxon_p": 0.0,
+      "signif": "***",
+      "unit": "kWh/m²",
+      "source_table": "tables/data_Fig_UHI_energy_shifts.csv"
+    },
+    {
+      "city": "Guangzhou",
+      "load": "Heating",
+      "n": 2048,
+      "rural_mean": 0.422,
+      "uhi_mean": 0.326,
+      "delta_mean": -0.096,
+      "delta_median": -0.082,
+      "delta_percent": -22.748815,
+      "wilcoxon_p": 0.0,
+      "signif": "***",
+      "unit": "kWh/m²",
+      "source_table": "tables/data_Fig_UHI_energy_shifts.csv"
+    }
+  ]
+}

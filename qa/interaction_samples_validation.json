@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0.0",
+  "release_id": "R2-interactive-2026-11-30",
+  "generated_utc": "2026-11-30T15:00:59Z",
+  "status": "PASS",
+  "analysis_mode": "repeat1_per_sample",
+  "summary": {
+    "conditions": 24,
+    "samples_per_condition": 410,
+    "pairs": 792,
+    "values": 324720,
+    "files": 24,
+    "total_bytes": 8623671,
+    "max_abs_diff_pair_summary": 1.1041396997743536e-07,
+    "max_abs_diff_top3": 9.073867790476697e-08,
+    "max_abs_diff_mean_abs_recompute": 0.0,
+    "max_abs_diff_mean_signed_recompute": 0.0
+  },
+  "checks": [
+    {
+      "id": "manifest.present_and_parsable",
+      "description": "data/interaction_samples_manifest.json exists and is valid JSON.",
+      "passed": true,
+      "detail": {
+        "error": ""
+      }
+    },
+    {
+      "id": "manifest.keys",
+      "description": "Manifest has exactly the contracted top-level keys.",
+      "passed": true,
+      "detail": {
+        "keys": [
+          "analysis_mode",
+          "generated_utc",
+          "records",
+          "release_id",
+          "schema_version"
+        ]
+      }
+    },
+    {
+      "id": "manifest.release_metadata",
+      "description": "schema_version/release_id/analysis_mode match the contract.",
+      "passed": true,
+      "detail": {
+        "schema_version": "1.0.0",
+        "release_id": "R2-interactive-2026-11-30",
+        "analysis_mode": "repeat1_per_sample"
+      }
+    },
+    {
+      "id": "manifest.record_count",
+      "description": "Manifest contains 24 records.",
+      "passed": true,
+      "detail": {
+        "count": 24
+      }
+    },
+    {
+      "id": "manifest.unique_conditions",
+      "description": "No duplicate condition records.",
+      "passed": true,
+      "detail": {
+        "duplicates": []
+      }
+    },
+    {
+      "id": "payload.contract",
+      "description": "All 24 payloads carry the contracted keys and metadata values.",
+      "passed": true,
+      "detail": {
+        "failures": [],
+        "count": 0
+      }
+    },
+    {
+      "id": "files.present",
+      "description": "All 24 condition JSON files exist.",
+      "passed": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "files.bytes_and_sha256",
+      "description": "Manifest bytes and sha256 match every file.",
+      "passed": true,
+      "detail": {
+        "byte_mismatches": [],
+        "hash_mismatches": []
+      }
+    },
+    {
+      "id": "payload.sample_ids_aligned",
+      "description": "sample_ids equals the Repeat-1 Test SampleID vector in every file.",
+      "passed": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "payload.array_lengths",
+      "description": "Every feature and pair array has 410 values.",
+      "passed": true,
+      "detail": {
+        "failures": [],
+        "count": 0
+      }
+    },
+    {
+      "id": "payload.finite_numbers",
+      "description": "All descriptor and interaction values are finite.",
+      "passed": true,
+      "detail": {
+        "failures": [],
+        "count": 0
+      }
+    },
+    {
+      "id": "payload.pair_order",
+      "description": "Pairs are exactly (i, j) with i < j in feature_order.",
+      "passed": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "payload.means_match_values",
+      "description": "mean_abs == mean(abs(values)) and mean_signed == mean(values).",
+      "passed": true,
+      "detail": {
+        "failures": [],
+        "count": 0,
+        "max_abs_diff_mean_abs": 0.0,
+        "max_abs_diff_mean_signed": 0.0
+      }
+    },
+    {
+      "id": "payload.counts",
+      "description": "24 conditions, 410 samples, 792 pairs and 324720 values.",
+      "passed": true,
+      "detail": {
+        "conditions": 24,
+        "pairs": 792,
+        "values": 324720,
+        "samples_per_condition": 410
+      }
+    },
+    {
+      "id": "payload.no_absolute_paths",
+      "description": "No absolute path token appears in any payload or the manifest.",
+      "passed": true,
+      "detail": {
+        "hits": []
+      }
+    },
+    {
+      "id": "payload.no_nan_infinity_tokens",
+      "description": "No non-finite numeric JSON tokens appear in any payload.",
+      "passed": true,
+      "detail": {
+        "hits": []
+      }
+    },
+    {
+      "id": "source.pair_summary",
+      "description": "All 792 mean_abs values match the archived pair summary within 1e-4.",
+      "passed": true,
+      "detail": {
+        "pairs_compared": 792,
+        "missing": 0,
+        "extra": 0,
+        "tolerance": 0.0001,
+        "max_abs_diff": 1.1041396997743536e-07,
+        "worst": {
+          "condition": "shanghai_rural_heating_b_metrics",
+          "pair": "BAR x BA",
+          "abs_diff": 1.1041396997743536e-07
+        }
+      }
+    },
+    {
+      "id": "source.top3_csv",
+      "description": "All 72 Top-3 per-sample values match the archived S4 CSVs within 1e-6.",
+      "passed": true,
+      "detail": {
+        "conditions_compared": 24,
+        "pairs_compared": 72,
+        "missing": [],
+        "failures": [],
+        "tolerance": 1e-06,
+        "max_abs_diff": 9.073867790476697e-08,
+        "worst": {
+          "condition": "guangzhou_rural_cooling_b_metrics",
+          "pair": "WWR x SRFwin",
+          "abs_diff": 9.073867790476697e-08
+        }
+      }
+    }
+  ]
+}

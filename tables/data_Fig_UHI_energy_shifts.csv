@@ -1,0 +1,7 @@
+City,Load,N,Rural_mean,UHI_mean,Delta_mean,Delta_median,Wilcoxon_p,signif
+Beijing,Cooling,2048,39.306,41.37,2.064,2.019,0.0,***
+Beijing,Heating,2048,13.848,11.485,-2.363,-2.314,0.0,***
+Shanghai,Cooling,2048,61.018,61.762,0.744,0.713,0.0,***
+Shanghai,Heating,2048,5.956,5.595,-0.361,-0.342,0.0,***
+Guangzhou,Cooling,2048,110.107,114.055,3.948,3.962,0.0,***
+Guangzhou,Heating,2048,0.422,0.326,-0.096,-0.082,0.0,***
