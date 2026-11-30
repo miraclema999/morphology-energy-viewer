@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive supplementary evidence for urban morphology, UHI and energy-use modelling.">
+  <title>Interactive Supplementary Viewer</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/plotly.min.js" defer></script>
+  <script src="assets/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to interactive content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">R2 · Interactive supplementary</p>
+        <h1>Morphology, UHI and energy use</h1>
+        <p class="header-subtitle">Explore condition-level estimates, empirical refit ranges and the evidence behind each view.</p>
+      </div>
+      <div class="release-badge" id="release-badge">Static release</div>
+    </div>
+    <nav class="module-nav" aria-label="Supplementary modules" role="tablist">
+      <button class="module-tab" id="tab-attribution" role="tab" aria-controls="panel-attribution" data-view="attribution" type="button"><span>01</span> Feature attribution</button>
+      <button class="module-tab" id="tab-removal" role="tab" aria-controls="panel-removal" data-view="removal" type="button"><span>02</span> Removal analysis</button>
+      <button class="module-tab" id="tab-uhi" role="tab" aria-controls="panel-uhi" data-view="uhi" type="button"><span>03</span> UHI energy shifts</button>
+      <button class="module-tab" id="tab-interaction" role="tab" aria-controls="panel-interaction" data-view="interaction" type="button"><span>04</span> Interaction explorer</button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-shell" tabindex="-1">
+    <noscript><div class="notice error">This viewer requires JavaScript. The CSV tables and Supplementary guide remain available in the release package.</div></noscript>
+    <div id="global-notice" class="notice" role="status" hidden></div>
+    <div id="loading" class="loading-card" role="status">
+      <span class="loading-dot" aria-hidden="true"></span>
+      <div><strong>Loading verified summary data…</strong><p>No model is rerun in your browser.</p></div>
+    </div>
+
+    <section class="panel" id="panel-attribution" role="tabpanel" aria-labelledby="tab-attribution" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">Figs. 7–8 · 30 repeated refits</p><h2>Feature attribution</h2></div>
+        <p>Compare descriptor-level attribution without mixing normalized shares and energy-use units.</p>
+      </div>
+      <div class="control-card">
+        <form class="filters" id="attribution-filters" aria-label="Feature attribution filters"></form>
+        <div class="action-row">
+          <button class="button secondary" type="button" data-reset="attribution">Reset filters</button>
+          <span class="action-spacer"></span>
+          <button class="button secondary" type="button" data-download-csv="attribution">Download filtered CSV</button>
+          <button class="button primary" type="button" data-download-png="attribution-chart">Download current PNG</button>
+        </div>
+      </div>
+      <article class="chart-card">
+        <div class="chart-title-row"><h3 id="attribution-chart-title">Descriptor attribution</h3><span class="record-count" id="attribution-status" aria-live="polite"></span></div>
+        <p class="chart-note">Points are condition medians; whiskers are empirical 2.5th–97.5th percentile refit ranges, not confidence intervals.</p>
+        <div class="chart" id="attribution-chart" role="img" aria-label="Feature attribution chart"></div>
+        <div class="empty-state" id="attribution-empty" hidden></div>
+        <details class="data-details"><summary>View numerical table</summary><div class="table-wrap" id="attribution-table"></div></details>
+      </article>
+    </section>
+
+    <section class="panel" id="panel-removal" role="tabpanel" aria-labelledby="tab-removal" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">Figs. 10–11 · S6–S7</p><h2>Removal analysis</h2></div>
+        <p>Inspect single-descriptor, family and interface experiments while preserving their distinct meanings.</p>
+      </div>
+      <div class="control-card">
+        <form class="filters" id="removal-filters" aria-label="Removal analysis filters"></form>
+        <div class="action-row">
+          <button class="button secondary" type="button" data-reset="removal">Reset filters</button>
+          <span class="action-spacer"></span>
+          <button class="button secondary" type="button" data-download-csv="removal">Download filtered CSV</button>
+          <button class="button primary" type="button" data-download-png="removal-chart">Download current PNG</button>
+        </div>
+      </div>
+      <article class="chart-card">
+        <div class="chart-title-row"><h3 id="removal-chart-title">Ablation effects</h3><span class="record-count" id="removal-status" aria-live="polite"></span></div>
+        <p class="chart-note" id="removal-chart-note">Δ values are ablated − baseline. Colour uses a signed log-modulus transform with vref = 0.002; tick spacing is nonlinear.</p>
+        <div class="chart heatmap-chart" id="removal-chart" role="img" aria-label="Removal analysis heatmap"></div>
+        <div class="empty-state" id="removal-empty" hidden></div>
+        <details class="data-details"><summary>View numerical table</summary><div class="table-wrap" id="removal-table"></div></details>
+      </article>
+    </section>
+
+    <section class="panel" id="panel-uhi" role="tabpanel" aria-labelledby="tab-uhi" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">Fig. 19 · Condition summaries</p><h2>UHI energy shifts</h2></div>
+        <p>Compare Rural and UHI means alongside absolute and relative changes.</p>
+      </div>
+      <div class="control-card">
+        <form class="filters compact-filters" id="uhi-filters" aria-label="UHI energy shift filters"></form>
+        <div class="action-row">
+          <button class="button secondary" type="button" data-reset="uhi">Reset filters</button>
+          <span class="action-spacer"></span>
+          <button class="button secondary" type="button" data-download-csv="uhi">Download filtered CSV</button>
+          <button class="button primary" type="button" data-download-png="uhi-chart">Download current PNG</button>
+        </div>
+      </div>
+      <div class="notice warning">Guangzhou Heating has a small Rural mean. Its large relative reduction should not be read as a large absolute energy shift.</div>
+      <article class="chart-card">
+        <div class="chart-title-row"><h3>Rural–UHI mean comparison</h3><span class="record-count" id="uhi-status" aria-live="polite"></span></div>
+        <p class="chart-note">Each condition contains n = 2,048 geometries per weather scenario. Only condition summaries are supplied; no sample-level distribution is inferred.</p>
+        <div class="chart" id="uhi-chart" role="img" aria-label="Rural and UHI mean energy use"></div>
+        <div class="empty-state" id="uhi-empty" hidden></div>
+        <details class="data-details" open><summary>View numerical table</summary><div class="table-wrap" id="uhi-table"></div></details>
+      </article>
+    </section>
+
+    <section class="panel" id="panel-interaction" role="tabpanel" aria-labelledby="tab-interaction" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">S4 · Exploratory attribution</p><h2>Interaction explorer</h2></div>
+        <p>Separate the 24-condition repeat-1 overview from the Guangzhou repeat-consistency analysis.</p>
+      </div>
+      <div class="control-card">
+        <form class="filters" id="interaction-filters" aria-label="Interaction explorer filters"></form>
+        <div class="action-row">
+          <button class="button secondary" type="button" data-reset="interaction">Reset filters</button>
+          <span class="action-spacer"></span>
+          <button class="button secondary" type="button" data-download-csv="interaction">Download pairs CSV</button>
+          <button class="button primary" type="button" data-download-png="interaction-chart">Download matrix PNG</button>
+        </div>
+      </div>
+      <div class="notice warning"><strong>Evidence scope:</strong> the 24-condition overview uses repeat 1. Full repeats 2–30 interaction recomputation is available only for Guangzhou/UHI/Cooling, for Set A and Set B.</div>
+      <div class="interaction-primary-grid">
+      <article class="chart-card interaction-matrix-card">
+        <div class="chart-title-row"><h3>Repeat-1 interaction matrix</h3><span class="record-count" id="interaction-status" aria-live="polite"></span></div>
+        <p class="chart-note" id="interaction-convention">Tree-path-dependent full-pair interaction; exploratory model attribution, not causal identification.</p>
+        <div class="chart interaction-chart" id="interaction-chart" role="img" aria-label="Repeat-one interaction matrix; click a non-diagonal cell to select its column and row descriptors" aria-describedby="interaction-pair-note"></div>
+        <div class="empty-state" id="interaction-empty" hidden></div>
+        <h4 class="subsection-title">Strongest interaction pairs</h4>
+        <div class="table-wrap" id="interaction-pairs"></div>
+        <details class="data-details"><summary>View all pair values</summary><div class="table-wrap" id="interaction-table"></div></details>
+      </article>
+      <article class="chart-card" id="interaction-pair-card">
+        <div class="chart-title-row"><h3 id="interaction-pair-title">Selected interaction pair</h3><span class="record-count" id="interaction-pair-status" aria-live="polite"></span></div>
+        <p class="condition-line" id="interaction-pair-condition"></p>
+        <p class="chart-note" id="interaction-pair-note">Paper-style view: descriptor value on x, signed 2Φ on y, and the other descriptor in Viridis. Click a non-diagonal matrix cell to select a pair.</p>
+        <div class="pair-controls">
+          <div class="filter-field">
+            <label for="interaction-plot-mode">Plot view</label>
+            <select id="interaction-plot-mode">
+              <option value="profile">Paper-style signed profile</option>
+              <option value="map">Descriptor-space map</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="interaction-feature-x">Matrix column descriptor</label>
+            <select id="interaction-feature-x"></select>
+          </div>
+          <div class="filter-field">
+            <label for="interaction-feature-y">Matrix row descriptor</label>
+            <select id="interaction-feature-y"></select>
+          </div>
+          <div class="action-row pair-download-actions">
+            <span class="action-spacer"></span>
+            <button class="button secondary" type="button" data-download-csv="pair" disabled>Download pair samples CSV</button>
+            <button class="button primary" type="button" data-download-png="interaction-pair-chart" disabled>Download pair PNG</button>
+          </div>
+        </div>
+        <div class="chart" id="interaction-pair-chart" role="img" aria-label="Native two-descriptor interaction plot coloured by signed full-pair interaction" hidden></div>
+        <div class="empty-state" id="interaction-pair-empty" hidden></div>
+        <details class="data-details"><summary>View pair samples</summary><div class="table-wrap" id="interaction-pair-table"></div></details>
+      </article>
+      </div>
+      <article class="chart-card" id="consistency-card">
+        <div class="chart-title-row"><h3>Guangzhou repeat consistency</h3><span class="record-count" id="consistency-status" aria-live="polite"></span></div>
+        <div class="summary-grid" id="consistency-summary"></div>
+        <div class="action-row consistency-actions">
+          <span class="action-spacer"></span>
+          <button class="button secondary" type="button" data-download-csv="consistency">Download consistency CSV</button>
+          <button class="button secondary" type="button" data-download-png="consistency-chart">Download consistency PNG</button>
+        </div>
+        <div class="chart" id="consistency-chart" role="img" aria-label="Spearman rank consistency across repeated refits"></div>
+        <div class="empty-state" id="consistency-empty" hidden></div>
+        <details class="data-details"><summary>View repeat-level table</summary><div class="table-wrap" id="consistency-table"></div></details>
+      </article>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div><p class="eyebrow">Release notes</p><h2 id="about-title">Definitions and evidence boundaries</h2></div>
+      <div class="definition-grid">
+        <article><h3>Repeated-refit ranges</h3><p>P2.5 and P97.5 are empirical percentiles across 30 repeated refits with linear interpolation. They describe refit spread, not a 95% confidence interval.</p></article>
+        <article><h3>Attribution, not causation</h3><p>SHAP and interaction values explain model predictions. They do not identify causal effects. Standalone share is held-out R² relative to the paired full model, not independent explained variance or causal sufficiency.</p></article>
+        <article><h3>Delta direction</h3><p>Δ = ablated − baseline. For ΔR², negative values indicate worse prediction; for ΔRMSE, positive values indicate worse prediction. Missing experiments are shown as unavailable, never as zero.</p></article>
+        <article><h3>Reproducible release</h3><p id="release-metadata">Local JSON summaries and source-table hashes are included. No simulation, model fitting or SHAP computation is performed by this static page.</p></article>
+      </div>
+      <div class="guide-callout"><div><h3>Need figure captions and workbooks?</h3><p>Open the packaged English guide for S1–S7 figures, tables and download resources.</p></div><a class="button primary" href="guide.html">Open Supplementary guide</a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>Interactive Supplementary Viewer · R2</span><span>Static, local-first and backend-free</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

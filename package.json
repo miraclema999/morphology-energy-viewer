@@ -1,0 +1,10 @@
+{
+  "name": "morphology-energy-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Static interactive supplementary viewer; no runtime package dependencies.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

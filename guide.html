@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Supplementary figures, tables and workbooks for the R2 manuscript.">
+  <title>Supplementary Material Guide</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .guide-header { background: #122d2a; color: white; }
+    .guide-header-inner { max-width: 1280px; margin: auto; padding: 28px 30px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .guide-header h1 { font-size: clamp(25px, 4vw, 36px); }
+    .guide-header p { margin: 8px 0 0; color: #c9ddda; font-size: 12px; }
+    .guide-header .button { flex: 0 0 auto; }
+    .guide-layout { max-width: 1280px; margin: auto; padding: 28px 30px 60px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .guide-toc { position: sticky; top: 18px; padding: 17px; border: 1px solid var(--line); border-radius: 10px; background: white; font-size: 11px; }
+    .guide-toc > ul { margin: 0; padding-left: 17px; }
+    .guide-toc li { margin: 7px 0; }
+    .guide-toc li li { display: none; }
+    .guide-toc a { text-decoration: none; }
+    .guide-body { min-width: 0; padding: 25px 30px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+    .guide-body h1 { font-size: 28px; }
+    .guide-body h2 { margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 20px; }
+    .guide-body h1 + blockquote, .guide-body h2:first-child { border-top: 0; }
+    .guide-body p, .guide-body li { font-size: 13px; line-height: 1.75; }
+    .guide-body blockquote { margin: 15px 0; padding: 10px 15px; border-left: 3px solid #9cc5bb; background: #f1f7f5; color: #536b65; }
+    .guide-body blockquote p { margin: 5px 0; font-size: 12px; }
+    .guide-body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 11px; }
+    .guide-body th, .guide-body td { padding: 8px 10px; border: 1px solid var(--line); text-align: left; }
+    .guide-body th { background: #f1f5f4; }
+    .guide-body img { display: block; width: auto; max-width: 100%; height: auto; margin: 15px auto 28px; border: 1px solid #e6ebed; border-radius: 7px; }
+    .guide-body a[download]::after { content: " ↓"; }
+    mark.figure-renumbered { padding: .08em .2em; border-radius: 3px; background: #fff1b8; color: inherit; }
+    .guide-inventory { margin-left: 8px; color: #a9c9c2; font-size: 11px; white-space: nowrap; }
+    @media (max-width: 800px) {
+      .guide-header-inner { padding: 22px 18px; display: block; }
+      .guide-header .button { margin-top: 15px; }
+      .guide-inventory { display: block; margin: 7px 0 0; }
+      .guide-layout { padding: 18px 14px 40px; grid-template-columns: 1fr; }
+      .guide-toc { position: static; }
+      .guide-body { padding: 19px 16px; }
+    }
+    @media print { .guide-toc, .guide-header .button { display: none; } .guide-layout { display: block; } .guide-header { background: white; color: var(--ink); } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#guide-content">Skip to supplementary content</a>
+  <header class="guide-header"><div class="guide-header-inner">
+    <div><p class="eyebrow">R2 · Packaged supplementary</p><h1>Supplementary Material Guide</h1><p>53 figures · 18 download resources · verified relative links<span class="guide-inventory">Table S1.1 remains pending author input.</span></p></div>
+    <a class="button primary" href="index.html">Back to interactive viewer</a>
+  </div></header>
+  <main class="guide-layout" id="guide-content">
+    <nav class="guide-toc" aria-label="Guide sections"><div class="toc">
+<ul>
+<li><a href="#supplementary-material-guide">Supplementary Material Guide</a><ul>
+<li><a href="#package-contents">Package contents</a></li>
+<li><a href="#supplementary-material-s1-uhi-weather-background">Supplementary Material S1. UHI weather background</a></li>
+<li><a href="#supplementary-material-s2-surrogate-search-and-held-out-performance">Supplementary Material S2. Surrogate search and held-out performance</a></li>
+<li><a href="#supplementary-material-s3-fidelity-panels-for-the-24-modelling-conditions">Supplementary Material S3. Fidelity panels for the 24 modelling conditions</a></li>
+<li><a href="#supplementary-material-s4-pairwise-shap-interaction-panels-for-the-24-modelling-conditions">Supplementary Material S4. Pairwise SHAP interaction panels for the 24 modelling conditions</a></li>
+<li><a href="#supplementary-material-s5-additional-sensitivity-figures-and-descriptive-statistics">Supplementary Material S5. Additional sensitivity figures and descriptive statistics</a></li>
+<li><a href="#supplementary-material-s6-complete-single-descriptor-removal-analysis">Supplementary Material S6. Complete single-descriptor removal analysis</a></li>
+<li><a href="#supplementary-material-s7-family-and-interface-ablation-summaries">Supplementary Material S7. Family and interface ablation summaries</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav>
+    <article class="guide-body"><h1 id="supplementary-material-guide">Supplementary Material Guide</h1>
+<blockquote>
+<p>This guide indexes the supplementary figures and workbooks used by the R2 manuscript. S2 uses the printready workbook. S3 and S4 contain the complete condition-wise panels generated from the updated-radiation results.</p>
+<p>All links below are relative to this <code>Supplementary</code> folder, so the package is self-contained. Section folders are named <code>S1_</code> … <code>S7_</code> and every file keeps its original file name. Main-text figure references follow the current R2 numbering (Figs. 14–15 and Fig. 19).</p>
+</blockquote>
+<h2 id="package-contents">Package contents</h2>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Folder</th>
+<th>Figures</th>
+<th>Workbooks / tables / notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><code>S1_UHI_weather_background/</code></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><code>S2_Surrogate_search_and_performance/</code></td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><code>S3_Fidelity_panels_24_conditions/</code></td>
+<td>24</td>
+<td>2</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><code>S4_SHAP_interaction_panels_24_conditions/</code></td>
+<td>24</td>
+<td>0</td>
+</tr>
+<tr>
+<td>S5</td>
+<td><code>S5_Additional_sensitivity_and_descriptive_statistics/</code></td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>S6</td>
+<td><code>S6_Single_descriptor_removal/</code></td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr>
+<td>S7</td>
+<td><code>S7_Family_and_interface_ablation/</code></td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>53</strong></td>
+<td><strong>18</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Package-level metadata: <code>MANIFEST_SHA256.csv</code> (per-file source path, size and SHA-256) and <code>organization_QA.json</code> (inventory, hash and link checks).</p>
+<h2 id="supplementary-material-s1-uhi-weather-background">Supplementary Material S1. UHI weather background</h2>
+<ul>
+<li><a href="supplementary/S1_UHI_weather_background/UHI_intensity_results_BJ_SH_GZ.xlsx">Download UHI_intensity_results_BJ_SH_GZ.xlsx</a></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table S1.1</td>
+<td>PENDING_AUTHOR_INPUT — site and climate characteristics of the three study cities. Not included in this package; to be supplied by the authors.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fig. S1.1.</strong> Monthly and diurnal UHI intensity and urban–rural dry-bulb temperature differences in Beijing, Shanghai and Guangzhou.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S1.1" src="supplementary/S1_UHI_weather_background/UHI_intensity_BJ_SH_GZ_monthly_diurnal.png" /></p>
+<h2 id="supplementary-material-s2-surrogate-search-and-held-out-performance">Supplementary Material S2. Surrogate search and held-out performance</h2>
+<ul>
+<li><a href="supplementary/S2_Surrogate_search_and_performance/Supplementary_Material_S2_printready.xlsx">Download Supplementary_Material_S2_printready.xlsx</a></li>
+<li><a href="supplementary/S2_Surrogate_search_and_performance/Supplementary_Material_S2_printready.pdf">Download Supplementary_Material_S2_printready.pdf</a></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table S2.1</td>
+<td>Hyperparameter search grid with 108 combinations</td>
+</tr>
+<tr>
+<td>Table S2.2</td>
+<td>Selected hyperparameters for all 720 condition–repeat fits</td>
+</tr>
+<tr>
+<td>Table S2.3</td>
+<td>Five-fold cross-validation results</td>
+</tr>
+<tr>
+<td>Table S2.4</td>
+<td>Held-out performance, including Test_NRMSE_range_percent</td>
+</tr>
+<tr>
+<td>Table S2.5</td>
+<td>Performance summaries over the 30 paired refits</td>
+</tr>
+</tbody>
+</table>
+<h2 id="supplementary-material-s3-fidelity-panels-for-the-24-modelling-conditions">Supplementary Material S3. Fidelity panels for the 24 modelling conditions</h2>
+<ul>
+<li><a href="supplementary/S3_Fidelity_panels_24_conditions/SI_Table_Performance_24_configurations.xlsx">Download SI_Table_Performance_24_configurations.xlsx</a></li>
+<li><a href="supplementary/S3_Fidelity_panels_24_conditions/SI_Table_Performance_24_configurations.csv">Download SI_Table_Performance_24_configurations.csv</a></li>
+</ul>
+<p><strong>Fig. S3.1.</strong> Beijing · Rural · Heating · Set A (dimensions). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.1" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Beijing_Rural_Heating_SetA_dimensions.png" /></p>
+<p><strong>Fig. S3.2.</strong> Beijing · Rural · Heating · Set B (indicators). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.2" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Beijing_Rural_Heating_SetB_indicators.png" /></p>
+<p><strong>Fig. S3.3.</strong> Beijing · Rural · Cooling · Set A (dimensions). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.3" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Beijing_Rural_Cooling_SetA_dimensions.png" /></p>
+<p><strong>Fig. S3.4.</strong> Beijing · Rural · Cooling · Set B (indicators). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.4" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Beijing_Rural_Cooling_SetB_indicators.png" /></p>
+<p><strong>Fig. S3.5.</strong> Beijing · UHI · Heating · Set A (dimensions). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.5" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Beijing_UHI_Heating_SetA_dimensions.png" /></p>
+<p><strong>Fig. S3.6.</strong> Beijing · UHI · Heating · Set B (indicators). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.6" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Beijing_UHI_Heating_SetB_indicators.png" /></p>
+<p><strong>Fig. S3.7.</strong> Beijing · UHI · Cooling · Set A (dimensions). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.7" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Beijing_UHI_Cooling_SetA_dimensions.png" /></p>
+<p><strong>Fig. S3.8.</strong> Beijing · UHI · Cooling · Set B (indicators). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.8" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Beijing_UHI_Cooling_SetB_indicators.png" /></p>
+<p><strong>Fig. S3.9.</strong> Shanghai · Rural · Heating · Set A (dimensions). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.9" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Shanghai_Rural_Heating_SetA_dimensions.png" /></p>
+<p><strong>Fig. S3.10.</strong> Shanghai · Rural · Heating · Set B (indicators). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.10" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Shanghai_Rural_Heating_SetB_indicators.png" /></p>
+<p><strong>Fig. S3.11.</strong> Shanghai · Rural · Cooling · Set A (dimensions). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.11" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Shanghai_Rural_Cooling_SetA_dimensions.png" /></p>
+<p><strong>Fig. S3.12.</strong> Shanghai · Rural · Cooling · Set B (indicators). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.12" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Shanghai_Rural_Cooling_SetB_indicators.png" /></p>
+<p><strong>Fig. S3.13.</strong> Shanghai · UHI · Heating · Set A (dimensions). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.13" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Shanghai_UHI_Heating_SetA_dimensions.png" /></p>
+<p><strong>Fig. S3.14.</strong> Shanghai · UHI · Heating · Set B (indicators). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.14" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Shanghai_UHI_Heating_SetB_indicators.png" /></p>
+<p><strong>Fig. S3.15.</strong> Shanghai · UHI · Cooling · Set A (dimensions). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.15" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Shanghai_UHI_Cooling_SetA_dimensions.png" /></p>
+<p><strong>Fig. S3.16.</strong> Shanghai · UHI · Cooling · Set B (indicators). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.16" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Shanghai_UHI_Cooling_SetB_indicators.png" /></p>
+<p><strong>Fig. S3.17.</strong> Guangzhou · Rural · Heating · Set A (dimensions). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.17" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Guangzhou_Rural_Heating_SetA_dimensions.png" /></p>
+<p><strong>Fig. S3.18.</strong> Guangzhou · Rural · Heating · Set B (indicators). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.18" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Guangzhou_Rural_Heating_SetB_indicators.png" /></p>
+<p><strong>Fig. S3.19.</strong> Guangzhou · Rural · Cooling · Set A (dimensions). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.19" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Guangzhou_Rural_Cooling_SetA_dimensions.png" /></p>
+<p><strong>Fig. S3.20.</strong> Guangzhou · Rural · Cooling · Set B (indicators). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.20" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Guangzhou_Rural_Cooling_SetB_indicators.png" /></p>
+<p><strong>Fig. S3.21.</strong> Guangzhou · UHI · Heating · Set A (dimensions). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.21" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Guangzhou_UHI_Heating_SetA_dimensions.png" /></p>
+<p><strong>Fig. S3.22.</strong> Guangzhou · UHI · Heating · Set B (indicators). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.22" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Guangzhou_UHI_Heating_SetB_indicators.png" /></p>
+<p><strong>Fig. S3.23.</strong> Guangzhou · UHI · Cooling · Set A (dimensions). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.23" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Guangzhou_UHI_Cooling_SetA_dimensions.png" /></p>
+<p><strong>Fig. S3.24.</strong> Guangzhou · UHI · Cooling · Set B (indicators). Held-out predicted-versus-simulated values for repeat 1 (n=410).</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S3.24" src="supplementary/S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Guangzhou_UHI_Cooling_SetB_indicators.png" /></p>
+<h2 id="supplementary-material-s4-pairwise-shap-interaction-panels-for-the-24-modelling-conditions">Supplementary Material S4. Pairwise SHAP interaction panels for the 24 modelling conditions</h2>
+<p><strong>Fig. S4.1.</strong> Beijing · Rural · Heating · Set A (dimensions). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.1" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Beijing_Rural_Heating_SetA_dimensions.png" /></p>
+<p><strong>Fig. S4.2.</strong> Beijing · Rural · Heating · Set B (indicators). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.2" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Beijing_Rural_Heating_SetB_indicators.png" /></p>
+<p><strong>Fig. S4.3.</strong> Beijing · Rural · Cooling · Set A (dimensions). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.3" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Beijing_Rural_Cooling_SetA_dimensions.png" /></p>
+<p><strong>Fig. S4.4.</strong> Beijing · Rural · Cooling · Set B (indicators). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.4" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Beijing_Rural_Cooling_SetB_indicators.png" /></p>
+<p><strong>Fig. S4.5.</strong> Beijing · UHI · Heating · Set A (dimensions). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.5" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Beijing_UHI_Heating_SetA_dimensions.png" /></p>
+<p><strong>Fig. S4.6.</strong> Beijing · UHI · Heating · Set B (indicators). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.6" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Beijing_UHI_Heating_SetB_indicators.png" /></p>
+<p><strong>Fig. S4.7.</strong> Beijing · UHI · Cooling · Set A (dimensions). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.7" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Beijing_UHI_Cooling_SetA_dimensions.png" /></p>
+<p><strong>Fig. S4.8.</strong> Beijing · UHI · Cooling · Set B (indicators). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.8" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Beijing_UHI_Cooling_SetB_indicators.png" /></p>
+<p><strong>Fig. S4.9.</strong> Shanghai · Rural · Heating · Set A (dimensions). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.9" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Shanghai_Rural_Heating_SetA_dimensions.png" /></p>
+<p><strong>Fig. S4.10.</strong> Shanghai · Rural · Heating · Set B (indicators). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.10" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Shanghai_Rural_Heating_SetB_indicators.png" /></p>
+<p><strong>Fig. S4.11.</strong> Shanghai · Rural · Cooling · Set A (dimensions). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.11" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Shanghai_Rural_Cooling_SetA_dimensions.png" /></p>
+<p><strong>Fig. S4.12.</strong> Shanghai · Rural · Cooling · Set B (indicators). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.12" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Shanghai_Rural_Cooling_SetB_indicators.png" /></p>
+<p><strong>Fig. S4.13.</strong> Shanghai · UHI · Heating · Set A (dimensions). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.13" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Shanghai_UHI_Heating_SetA_dimensions.png" /></p>
+<p><strong>Fig. S4.14.</strong> Shanghai · UHI · Heating · Set B (indicators). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.14" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Shanghai_UHI_Heating_SetB_indicators.png" /></p>
+<p><strong>Fig. S4.15.</strong> Shanghai · UHI · Cooling · Set A (dimensions). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.15" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Shanghai_UHI_Cooling_SetA_dimensions.png" /></p>
+<p><strong>Fig. S4.16.</strong> Shanghai · UHI · Cooling · Set B (indicators). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.16" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Shanghai_UHI_Cooling_SetB_indicators.png" /></p>
+<p><strong>Fig. S4.17.</strong> Guangzhou · Rural · Heating · Set A (dimensions). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.17" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Guangzhou_Rural_Heating_SetA_dimensions.png" /></p>
+<p><strong>Fig. S4.18.</strong> Guangzhou · Rural · Heating · Set B (indicators). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.18" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Guangzhou_Rural_Heating_SetB_indicators.png" /></p>
+<p><strong>Fig. S4.19.</strong> Guangzhou · Rural · Cooling · Set A (dimensions). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.19" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Guangzhou_Rural_Cooling_SetA_dimensions.png" /></p>
+<p><strong>Fig. S4.20.</strong> Guangzhou · Rural · Cooling · Set B (indicators). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.20" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Guangzhou_Rural_Cooling_SetB_indicators.png" /></p>
+<p><strong>Fig. S4.21.</strong> Guangzhou · UHI · Heating · Set A (dimensions). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.21" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Guangzhou_UHI_Heating_SetA_dimensions.png" /></p>
+<p><strong>Fig. S4.22.</strong> Guangzhou · UHI · Heating · Set B (indicators). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.22" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Guangzhou_UHI_Heating_SetB_indicators.png" /></p>
+<p><strong>Fig. S4.23.</strong> Guangzhou · UHI · Cooling · Set A (dimensions). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.23" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Guangzhou_UHI_Cooling_SetA_dimensions.png" /></p>
+<p><strong>Fig. S4.24.</strong> Guangzhou · UHI · Cooling · Set B (indicators). Interaction matrix and the three strongest interaction pairs for repeat 1.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S4.24" src="supplementary/S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Guangzhou_UHI_Cooling_SetB_indicators.png" /></p>
+<h2 id="supplementary-material-s5-additional-sensitivity-figures-and-descriptive-statistics">Supplementary Material S5. Additional sensitivity figures and descriptive statistics</h2>
+<ul>
+<li><a href="supplementary/S5_Additional_sensitivity_and_descriptive_statistics/fig5_decile_profiles.csv">Download fig5_decile_profiles.csv (Table S5.1)</a></li>
+<li><a href="supplementary/S5_Additional_sensitivity_and_descriptive_statistics/fig5_scale_slope_summary.csv">Download fig5_scale_slope_summary.csv (Table S5.2)</a></li>
+<li><a href="supplementary/S5_Additional_sensitivity_and_descriptive_statistics/fig5_derivation_notes.md">Read fig5_derivation_notes.md</a></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Contents and derivation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table S5.1</td>
+<td>Rural-scenario equal-count decile profiles for 16 descriptors × two outcomes × three cities (960 rows)</td>
+</tr>
+<tr>
+<td>Table S5.2</td>
+<td>Rural-scenario finite-difference slopes for X_site, Y_site, SA and BA, and PAR profile summaries (15 rows)</td>
+</tr>
+</tbody>
+</table>
+<p>Both tables are derived from the current per-sample plotting CSV files under the Rural scenario. They are descriptive summaries rather than new simulations, significance tests or threshold analyses.</p>
+<p><strong>Fig. S5.1.</strong> ΔR² for the seven schemes used in the rank-stability analysis in Figs. 14–15: Set A SRFwin and Set B SRFwin, FAR, SVR, BD, BA and BSR. These schemes form a subset of the complete S6 analysis; Fig. S6.1 presents ΔRMSE.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S5.1" src="supplementary/S5_Additional_sensitivity_and_descriptive_statistics/SI_Fig_AblationCost_DeltaR2.png" /></p>
+<p><strong>Fig. S5.2.</strong> Exploratory pairwise SHAP interaction structure of Set A for Guangzhou UHI cooling.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S5.2" src="supplementary/S5_Additional_sensitivity_and_descriptive_statistics/SI_Fig_InteractionExample_SetA_Guangzhou_UHI_Cooling.png" /></p>
+<p><strong>Fig. S5.3.</strong> Per-sample cooling and heating energy-use intensity distributions under Rural and UHI weather, complementing Fig. 19.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S5.3" src="supplementary/S5_Additional_sensitivity_and_descriptive_statistics/SI_Fig_UHI_energy_shifts_distributions.png" /></p>
+<h2 id="supplementary-material-s6-complete-single-descriptor-removal-analysis">Supplementary Material S6. Complete single-descriptor removal analysis</h2>
+<ul>
+<li><a href="supplementary/S6_Single_descriptor_removal/Supplementary_Material_S6_single_descriptor_ablation.xlsx">Download Supplementary_Material_S6_single_descriptor_ablation.xlsx</a></li>
+<li><a href="supplementary/S6_Single_descriptor_removal/S6_key_results.csv">Download S6_key_results.csv (Table S6.1)</a></li>
+<li><a href="supplementary/S6_Single_descriptor_removal/S6_all_5040_refits.csv">Download S6_all_5040_refits.csv (Table S6.2)</a></li>
+<li><a href="supplementary/S6_Single_descriptor_removal/S6_condition_summary.csv">Download S6_condition_summary.csv (Table S6.3)</a></li>
+<li><a href="supplementary/S6_Single_descriptor_removal/S6_WWR_focus.csv">Download S6_WWR_focus.csv (Table S6.4)</a></li>
+<li><a href="supplementary/S6_Single_descriptor_removal/S6_baseline_consistency.csv">Download S6_baseline_consistency.csv (Table S6.5)</a></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table S6.1</td>
+<td>Condition-wise 30-refit summaries for all 168 representation–removal–condition combinations</td>
+</tr>
+<tr>
+<td>Table S6.2</td>
+<td>All 5,040 paired reduced-model results</td>
+</tr>
+<tr>
+<td>Table S6.3</td>
+<td>Long-format summaries for 12 predictive and attribution-stability measures (2,016 rows)</td>
+</tr>
+<tr>
+<td>Table S6.4</td>
+<td>WWR removal across both representations (24 conditions)</td>
+</tr>
+<tr>
+<td>Table S6.5</td>
+<td>Row-wise baseline R² and RMSE consistency checks (5,040 rows)</td>
+</tr>
+</tbody>
+</table>
+<p>Set A removals are X_site, Y_site, X, Y, AH, WWR and SRFwin. Set B removals are FAR, SVR, BD, BA, BSR, WWR and SRFwin. Each reduced model reuses its paired baseline refit's selected hyperparameters, SampleID split, model seed, 410 held-out samples and interventional SHAP background. ΔR² = ablated − baseline; ΔRMSE = ablated − baseline.</p>
+<p><strong>Fig. S6.1.</strong> Complete condition-median ΔRMSE for all seven single-feature removals in each representation (14 rows total). The four panels distinguish Rural/UHI weather and heating/cooling outcomes. Colour uses a log-modulus scale: white denotes no change, red a larger cost and blue an improvement. Horizontal marks show empirical 2.5th–97.5th percentile refit ranges over 30 paired refits, with a dot at the median.</p>
+<p><img loading="lazy" decoding="async" alt="Fig. S6.1" src="supplementary/S6_Single_descriptor_removal/Fig_AblationCost_DeltaRMSE_expanded.png" /></p>
+<h2 id="supplementary-material-s7-family-and-interface-ablation-summaries">Supplementary Material S7. Family and interface ablation summaries</h2>
+<ul>
+<li><a href="supplementary/S7_Family_and_interface_ablation/Supplementary_Material_S7_family_interface_ablation.xlsx">Download Supplementary_Material_S7_family_interface_ablation.xlsx</a></li>
+<li><a href="supplementary/S7_Family_and_interface_ablation/Supplementary_Material_S7_family_interface_ablation.csv">Download Supplementary_Material_S7_family_interface_ablation.csv (Table S7.1)</a></li>
+<li><a href="supplementary/S7_Family_and_interface_ablation/S7_figure_data.csv">Download S7_figure_data.csv (Table S7.2)</a></li>
+<li><a href="supplementary/S7_Family_and_interface_ablation/S7_range_summary.csv">Download S7_range_summary.csv (Table S7.3)</a></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table S7.1</td>
+<td>Complete family-removal, family-only and interface-subset summaries</td>
+</tr>
+<tr>
+<td>Table S7.2</td>
+<td>Condition-wise plotting data for the family and interface ΔR² figures</td>
+</tr>
+<tr>
+<td>Table S7.3</td>
+<td>Key ΔR² and standalone-share ranges used in the main text</td>
+</tr>
+</tbody>
+</table>
+<p>All S7 tables use the updated-radiation results. ΔR² = ablated − baseline, with negative values indicating performance loss; standalone share = family-only held-out R² / paired full-model held-out R².</p></article>
+  </main>
+</body>
+</html>
