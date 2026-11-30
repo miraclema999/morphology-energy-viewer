@@ -1,0 +1,585 @@
+{
+  "schema_version": "1.0.0",
+  "records": [
+    {
+      "section": "S1",
+      "kind": "figure",
+      "label": "Fig. S1.1",
+      "relative_path": "S1_UHI_weather_background/UHI_intensity_BJ_SH_GZ_monthly_diurnal.png",
+      "bytes": 211309,
+      "sha256": "67897f3de5a65bcbeb1c21da7d5cf995789046b66a3c9b6027a7f2ce0025c701"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.1",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Beijing_Rural_Heating_SetA_dimensions.png",
+      "bytes": 89850,
+      "sha256": "d5c439514fbaef96af64ee7778181eda096540fe08fe6a330bc87ca2ef02c55c"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.2",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Beijing_Rural_Heating_SetB_indicators.png",
+      "bytes": 89388,
+      "sha256": "081aecf451281a023b3ca68d646786364af7d9c1fc8fd99af687603d731c8fbd"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.3",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Beijing_Rural_Cooling_SetA_dimensions.png",
+      "bytes": 70507,
+      "sha256": "fa552cd1a10b6a8235d61f851d0de45e7af9157b25ba477f8527222c73c056d0"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.4",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Beijing_Rural_Cooling_SetB_indicators.png",
+      "bytes": 69874,
+      "sha256": "6128481255093ebd7a8f2d04cadb9538265dcf4f84c341da668dfe6f6e935eb9"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.5",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Beijing_UHI_Heating_SetA_dimensions.png",
+      "bytes": 96055,
+      "sha256": "00548f670d917a7dd0d0506c081eb2316412fed41ca6c8873376cb3d698ac148"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.6",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Beijing_UHI_Heating_SetB_indicators.png",
+      "bytes": 94639,
+      "sha256": "8f1593d9e270bdcc8f58cbe042019c4245257f411f4ad86df6684dc80affb235"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.7",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Beijing_UHI_Cooling_SetA_dimensions.png",
+      "bytes": 72477,
+      "sha256": "6a71f19afc546cfcce5a9ab5e958036518a6273b56d9fe1c3323c90902ab2712"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.8",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Beijing_UHI_Cooling_SetB_indicators.png",
+      "bytes": 71698,
+      "sha256": "54b76057773fbeff6594c0d1f3458ace71e619b8f7a4b8b34f572636194a9e0d"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.9",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Shanghai_Rural_Heating_SetA_dimensions.png",
+      "bytes": 100851,
+      "sha256": "ad3e8d3441d9fa9897a7a24fbd23b171c76039703b3c5865831787756ce8a2bc"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.10",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Shanghai_Rural_Heating_SetB_indicators.png",
+      "bytes": 96301,
+      "sha256": "7096e1e058d1d6d46a8bad8ecdab874d64e4401cc5c102bf8e4ce523f3726a62"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.11",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Shanghai_Rural_Cooling_SetA_dimensions.png",
+      "bytes": 74037,
+      "sha256": "ed8936baecccf7f25372f490371129bec45c415cb1492332d34df83ff6b7285e"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.12",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Shanghai_Rural_Cooling_SetB_indicators.png",
+      "bytes": 73384,
+      "sha256": "4fe248535cdb88dd61c1691ebcae7e6ad300957e7de5f20b63c11758c4fafca3"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.13",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Shanghai_UHI_Heating_SetA_dimensions.png",
+      "bytes": 99977,
+      "sha256": "96faa1b703089e8da7f6407b812b435a162318c9d63aa5b0f800b517bf2e29a5"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.14",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Shanghai_UHI_Heating_SetB_indicators.png",
+      "bytes": 96630,
+      "sha256": "701d27597068692d721e598a041b5972154fd67f66ff626c617556cb8684196a"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.15",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Shanghai_UHI_Cooling_SetA_dimensions.png",
+      "bytes": 72995,
+      "sha256": "b5d1688ce81290c71971d280111513c1fdd500cdaff887998061a823e3573c4d"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.16",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Shanghai_UHI_Cooling_SetB_indicators.png",
+      "bytes": 72891,
+      "sha256": "8832522125863fbba48444b41ad1f73c172f83a90414c5f195f2d3a477237b15"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.17",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Guangzhou_Rural_Heating_SetA_dimensions.png",
+      "bytes": 104751,
+      "sha256": "10b6316eeb95a67510daeb8c9ce9e1ea5cb7053464d436e068a1fd03cd4b1ed6"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.18",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Guangzhou_Rural_Heating_SetB_indicators.png",
+      "bytes": 101297,
+      "sha256": "e310a5cbeabc8bd5727b434bad52a7b3cd5a5bc9a0ec8c8911d9e7c635fb6f6d"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.19",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Guangzhou_Rural_Cooling_SetA_dimensions.png",
+      "bytes": 74889,
+      "sha256": "6f74225d9354d94ab4cd2e843f4672120a22e8f79760b0765d958fcfaae256e2"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.20",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Guangzhou_Rural_Cooling_SetB_indicators.png",
+      "bytes": 74775,
+      "sha256": "d7b8f2883b3c3eaa48de1b39ba0aa001033947a9f6b3c76f6df768dceccc58d2"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.21",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Guangzhou_UHI_Heating_SetA_dimensions.png",
+      "bytes": 101995,
+      "sha256": "a4ee8db4a1378c5624f7c291e13ae7b933babf21bf2bb3bd6e02488302b89bcd"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.22",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Guangzhou_UHI_Heating_SetB_indicators.png",
+      "bytes": 97131,
+      "sha256": "d78f355d95920165ebe849794ac6de969519644bee2a06379b59805a752e4d74"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.23",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Guangzhou_UHI_Cooling_SetA_dimensions.png",
+      "bytes": 74440,
+      "sha256": "d4ba7c25a34464ed57f5bf04a463710a98c27b6c81b63d10ef6dd95868c7864b"
+    },
+    {
+      "section": "S3",
+      "kind": "figure",
+      "label": "Fig. S3.24",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Fig_Fidelity_Guangzhou_UHI_Cooling_SetB_indicators.png",
+      "bytes": 74285,
+      "sha256": "36485d2d76aed0118dd06b42c48834ca1b01cc34c3f48a7cf8704376391bcd6f"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.1",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Beijing_Rural_Heating_SetA_dimensions.png",
+      "bytes": 545735,
+      "sha256": "37e6ac74d76f5585612a5ac3d7093ad006e87023e2649a408c2871b4d3b16d59"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.2",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Beijing_Rural_Heating_SetB_indicators.png",
+      "bytes": 557207,
+      "sha256": "e97c5d0d4a71daec685726564843118a551ab5337549e0bdd8ae27c82e0b314d"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.3",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Beijing_Rural_Cooling_SetA_dimensions.png",
+      "bytes": 552699,
+      "sha256": "a82f71d4c6c674e5f6c4e5b921b622a7ae67726e49c43811a81abf7c91294217"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.4",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Beijing_Rural_Cooling_SetB_indicators.png",
+      "bytes": 554673,
+      "sha256": "f0ff85dc2af89ea82335d0ed6e02d0e2dbda53eb4b0fc3712c9e38297975b0ab"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.5",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Beijing_UHI_Heating_SetA_dimensions.png",
+      "bytes": 534627,
+      "sha256": "009f030b52832f5de1dd09868f8fe64c1a94fb75c2cb49f509e03a32d46e8d29"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.6",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Beijing_UHI_Heating_SetB_indicators.png",
+      "bytes": 517189,
+      "sha256": "d92265b11517113e74b6a71c76c5bee0efd24d328eea699aee4fed40a6193874"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.7",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Beijing_UHI_Cooling_SetA_dimensions.png",
+      "bytes": 559140,
+      "sha256": "cb9f66fe43547f3bf12493d25b5d7193e0b06634fae46275d8131f856dcdc74e"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.8",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Beijing_UHI_Cooling_SetB_indicators.png",
+      "bytes": 562029,
+      "sha256": "8366e65722029109b35d041e6af554553ad9db9fee67bd00fb969adc216229cf"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.9",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Shanghai_Rural_Heating_SetA_dimensions.png",
+      "bytes": 542955,
+      "sha256": "7172d49e5b8f5618d826627cb4e7893edf80a16dd64cc42ed609f9adb2b45aa4"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.10",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Shanghai_Rural_Heating_SetB_indicators.png",
+      "bytes": 560831,
+      "sha256": "a51d78e292638a11baabea82d6d5a038101c59cc4fdf48d1e9e111c0133e363e"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.11",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Shanghai_Rural_Cooling_SetA_dimensions.png",
+      "bytes": 573849,
+      "sha256": "f0f6970f2a442579826df56ba8f7202c46cf803bc64267853600e91258967869"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.12",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Shanghai_Rural_Cooling_SetB_indicators.png",
+      "bytes": 568901,
+      "sha256": "626d12786d645cff1f77a56f4f5408cf7cb8655fbfd7d03fb9631868c830f4bc"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.13",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Shanghai_UHI_Heating_SetA_dimensions.png",
+      "bytes": 537917,
+      "sha256": "8b634d89fbf0cfde3c778482fc5b74e3ee1cb8c19406bb2d699a8b0d3e7591cb"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.14",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Shanghai_UHI_Heating_SetB_indicators.png",
+      "bytes": 557013,
+      "sha256": "5558739a1c351cfed613cd8a573d5cf56d933a20cd1804983d4f1462d8c2cfe7"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.15",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Shanghai_UHI_Cooling_SetA_dimensions.png",
+      "bytes": 579964,
+      "sha256": "09faeafede14ead0d1afb2179f7f25b49fb56912241b52ef4b56139b48903525"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.16",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Shanghai_UHI_Cooling_SetB_indicators.png",
+      "bytes": 586005,
+      "sha256": "8942230320370fa95a94230d3f10855c3c2692fbf4551534b8bb4ac7feb55421"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.17",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Guangzhou_Rural_Heating_SetA_dimensions.png",
+      "bytes": 551967,
+      "sha256": "b6734ecb4fe9da55c2e68bdc57cd570ed2a0dff3c24ea85db87b560c2a66e3be"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.18",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Guangzhou_Rural_Heating_SetB_indicators.png",
+      "bytes": 523884,
+      "sha256": "986d601511091403feb01abd8afa7aecd542380c70e8245e403c2ca96bba5820"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.19",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Guangzhou_Rural_Cooling_SetA_dimensions.png",
+      "bytes": 560021,
+      "sha256": "5ac595455640ebb68f84bc6e10943486f92820cd088b01799beed5a8256e4dc9"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.20",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Guangzhou_Rural_Cooling_SetB_indicators.png",
+      "bytes": 580868,
+      "sha256": "e7d60b213bfd82c56b87bcf01b46628debaf55f77eca4704a9e3a32f8b96c776"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.21",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Guangzhou_UHI_Heating_SetA_dimensions.png",
+      "bytes": 553380,
+      "sha256": "c6634a501c7b68653228d9c84d28e920025ac579452b2762c632a049b8cafefa"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.22",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Guangzhou_UHI_Heating_SetB_indicators.png",
+      "bytes": 545262,
+      "sha256": "ab8e8fd400c7c4ee58f1be21591435351ef60f74877eee7707343d0107ff9813"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.23",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Guangzhou_UHI_Cooling_SetA_dimensions.png",
+      "bytes": 545747,
+      "sha256": "b380c7db77150ad7838f5f75049bb103e0f008361518dd77eadb8e639c5f94ef"
+    },
+    {
+      "section": "S4",
+      "kind": "figure",
+      "label": "Fig. S4.24",
+      "relative_path": "S4_SHAP_interaction_panels_24_conditions/Fig_Interaction2x2_Guangzhou_UHI_Cooling_SetB_indicators.png",
+      "bytes": 547823,
+      "sha256": "1026adde8322902c6ee45cf8ad3011f34427fac6e0cb41151ba1b7017049b870"
+    },
+    {
+      "section": "S5",
+      "kind": "figure",
+      "label": "Fig. S5.1",
+      "relative_path": "S5_Additional_sensitivity_and_descriptive_statistics/SI_Fig_AblationCost_DeltaR2.png",
+      "bytes": 367402,
+      "sha256": "516ac20565aaf60b45d3f99dd4d8255986f620aa599634cbfce6e38a4c2b03c0"
+    },
+    {
+      "section": "S5",
+      "kind": "figure",
+      "label": "Fig. S5.2",
+      "relative_path": "S5_Additional_sensitivity_and_descriptive_statistics/SI_Fig_InteractionExample_SetA_Guangzhou_UHI_Cooling.png",
+      "bytes": 545747,
+      "sha256": "b380c7db77150ad7838f5f75049bb103e0f008361518dd77eadb8e639c5f94ef"
+    },
+    {
+      "section": "S5",
+      "kind": "figure",
+      "label": "Fig. S5.3",
+      "relative_path": "S5_Additional_sensitivity_and_descriptive_statistics/SI_Fig_UHI_energy_shifts_distributions.png",
+      "bytes": 124656,
+      "sha256": "ab032f6b2e335158d4c66b54d62a951372fdaa28761436a352a331aa01d7fae0"
+    },
+    {
+      "section": "S6",
+      "kind": "figure",
+      "label": "Fig. S6.1",
+      "relative_path": "S6_Single_descriptor_removal/Fig_AblationCost_DeltaRMSE_expanded.png",
+      "bytes": 577416,
+      "sha256": "0cb6f7372f6b5a42fc1caa946851178adf34a7dd9023eec8d17f47a9a8a5f423"
+    },
+    {
+      "section": "S1",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S1_UHI_weather_background/UHI_intensity_results_BJ_SH_GZ.xlsx",
+      "bytes": 954680,
+      "sha256": "abf7d9d7c1c0ed2d1334488b7ef874149c017cba8ac74cbe5adfdcff06bc6bf6",
+      "source_sha256": "adf62c8148a20703fda6ef7b48ebc6a0623b799523c1d2a0737fbcb6499dd255",
+      "metadata_transform": "creator_fields_and_internal_source_prefixes_cleared"
+    },
+    {
+      "section": "S2",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S2_Surrogate_search_and_performance/Supplementary_Material_S2_printready.xlsx",
+      "bytes": 382226,
+      "sha256": "7137df561e46c51d762bb61f500410988a460b4d886e7e1312637c1a50214a6f",
+      "source_sha256": "846be483fb2799f6238f2e187fae0c0c8d5370f8cdf10c451ba295c9850f7b31",
+      "metadata_transform": "creator_fields_and_internal_source_prefixes_cleared"
+    },
+    {
+      "section": "S2",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S2_Surrogate_search_and_performance/Supplementary_Material_S2_printready.pdf",
+      "bytes": 14692606,
+      "sha256": "eca2bf109e91e6997ded6127ba9d7c543f86b049fd8a98967a244c6800d43448",
+      "source_sha256": "552445fb6cd44b2ff95c14c63cfa6d4ba274b03653ac093dd4efc9553d173dd0",
+      "metadata_transform": "creator_fields_and_internal_source_prefixes_cleared"
+    },
+    {
+      "section": "S3",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Table_Performance_24_configurations.xlsx",
+      "bytes": 8436,
+      "sha256": "52c7f5dade5ad24264f6331da7be2ccde1a84e4baef34486f0778aae28538464",
+      "source_sha256": "cf936d50708859ae471aae7fa904235a244fb1c42e65b7dbc34ef532d63b5a59",
+      "metadata_transform": "creator_fields_and_internal_source_prefixes_cleared"
+    },
+    {
+      "section": "S3",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S3_Fidelity_panels_24_conditions/SI_Table_Performance_24_configurations.csv",
+      "bytes": 4372,
+      "sha256": "c9bf21a4b8394a9f097395fde748d21d4ca2e0fe4af202d32634406ae8a3b85a"
+    },
+    {
+      "section": "S5",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S5_Additional_sensitivity_and_descriptive_statistics/fig5_decile_profiles.csv",
+      "bytes": 110375,
+      "sha256": "d9aae03f9060d88b440d8c37ad4dc9dc8780615b0be255dff24ab67514c0e3c9"
+    },
+    {
+      "section": "S5",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S5_Additional_sensitivity_and_descriptive_statistics/fig5_scale_slope_summary.csv",
+      "bytes": 7685,
+      "sha256": "44e02f55b34ca300be6464657676d26379791bf0e6cef0773b3a22d3b6b9edeb"
+    },
+    {
+      "section": "S5",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S5_Additional_sensitivity_and_descriptive_statistics/fig5_derivation_notes.md",
+      "bytes": 9230,
+      "sha256": "49f033b2567d2a0c855efcc434b825dae76a3c9f60229c073678e648d9d8fa26"
+    },
+    {
+      "section": "S6",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S6_Single_descriptor_removal/Supplementary_Material_S6_single_descriptor_ablation.xlsx",
+      "bytes": 1442260,
+      "sha256": "1f956c6a756649f06d94a92fc5ee746bef95c00e25d8ad5a40a113e659a9bc6d",
+      "source_sha256": "cba27adfad0148a5d2eb17b9ba0bb55425bceee9d23afae0660a3f4b996866e3",
+      "metadata_transform": "creator_fields_and_internal_source_prefixes_cleared"
+    },
+    {
+      "section": "S6",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S6_Single_descriptor_removal/S6_key_results.csv",
+      "bytes": 43416,
+      "sha256": "620709ad29dce12f095461490b255713a58b1561fc3e05c6e979221824775e1d"
+    },
+    {
+      "section": "S6",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S6_Single_descriptor_removal/S6_all_5040_refits.csv",
+      "bytes": 2450075,
+      "sha256": "35c2715e81ce768aa10eccf7cfb7b19a3f6b93fef1d9da52979d6d0f448d5a38"
+    },
+    {
+      "section": "S6",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S6_Single_descriptor_removal/S6_condition_summary.csv",
+      "bytes": 255758,
+      "sha256": "eb4c4e899a51a081e7b2f9cbe3fc1569ed4fd1a79a83611a790541f56154e8cd"
+    },
+    {
+      "section": "S6",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S6_Single_descriptor_removal/S6_WWR_focus.csv",
+      "bytes": 6287,
+      "sha256": "083e08d23e8310069991b20108b873269ccbcb890b1ce8c1936b1b57b9a6152e"
+    },
+    {
+      "section": "S6",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S6_Single_descriptor_removal/S6_baseline_consistency.csv",
+      "bytes": 747416,
+      "sha256": "49a6c33e8d11b33dd59f32171a95994ab6d3f2995b31000163459b6c87cc6741"
+    },
+    {
+      "section": "S7",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S7_Family_and_interface_ablation/Supplementary_Material_S7_family_interface_ablation.xlsx",
+      "bytes": 83547,
+      "sha256": "8b90c18896940eda90d97c2b4151c9337e8d12f59b9694d2df65386d741cf332",
+      "source_sha256": "8af78a03e65dae098051fd20bc3868f6d31f81417d78c4598b341dc78173fe75",
+      "metadata_transform": "creator_fields_and_internal_source_prefixes_cleared"
+    },
+    {
+      "section": "S7",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S7_Family_and_interface_ablation/Supplementary_Material_S7_family_interface_ablation.csv",
+      "bytes": 72768,
+      "sha256": "350188ec198160182f38ee030f6d4f887f19d581f4606d38fda87a444aceea9d"
+    },
+    {
+      "section": "S7",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S7_Family_and_interface_ablation/S7_figure_data.csv",
+      "bytes": 29088,
+      "sha256": "ac9b36069cf829fbcf6f59aabe47ff5cbb3a8ce1ce4810f230b1fd9715a3b016"
+    },
+    {
+      "section": "S7",
+      "kind": "resource",
+      "label": "",
+      "relative_path": "S7_Family_and_interface_ablation/S7_range_summary.csv",
+      "bytes": 3258,
+      "sha256": "817811a28701aeb99d8af8a1aaba3219a127be475f5f7cc8b117b0fbab07eb4c"
+    }
+  ]
+}
